@@ -30,7 +30,7 @@
       <p class="lab">Kledina Sallaku</p>
       <nav class="links" aria-label="Links">
         <a class="pill" href="#selected-pages">Selected pages <span aria-hidden="true">&#8595;</span></a>
-        <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio <span aria-hidden="true">&#8599;</span></a>
+        <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Full architectural &amp; computational portfolio <span aria-hidden="true">&#8599;</span></a>
         <a class="pill" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
         <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
       </nav>
@@ -39,7 +39,7 @@
     <div class="cube-slot" id="cubeSlot"></div>
     <div class="hero-intro">
       <p>I&rsquo;m an architect and computational designer. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, where I studied as a Chevening Scholar and my thesis won the Alistair Turner Prize.</p>
-      <p>I build working prototypes, from machine-learning models to optimisation tools and AI-driven workflows, and turn complex problems into tools people can test and use.</p>
+      <p>I build AI-driven workflows and machine-learning models, and turn complex design problems into tools people can test and use. They range from surrogate models that give fast estimates of a home&rsquo;s energy use, to neural networks that design towers floor by floor and are evolved by genetic algorithms, to computer vision that turns a hand sketch into a 3D model.</p>
       <div class="acts">
         <a class="cap frost" id="toProjects" href="#main">See the projects</a>
         <button type="button" class="cap frost" data-page="cover">Open the selected pages</button>
@@ -237,9 +237,9 @@
       </dl>
       <div class="side">
         <figure class="shot">
-          <img src="images/tirana-ga-tower-generation.webp" width="1600" height="1139" loading="lazy" decoding="async"
-               alt="A grid of purple tapered tower forms produced by the genetic algorithm, with one tower shown among the surrounding buildings of the site.">
-          <figcaption>A population of evolved tower forms, and one tower placed in the Tirana site model.</figcaption>
+          <img src="images/tirana-ga-workflow.webp" width="1600" height="652" loading="lazy" decoding="async"
+               alt="Workflow diagram in six columns: inputs, initialisation, evaluation of each tower, evolution of each generation, termination at generation 200, and the outputs.">
+          <figcaption>The workflow. The site, its neighbours and the climate data are read in, and 64 random towers start the run. Each tower is built from 12 numbers and scored on floor area and sun. Every generation, the best 8 are kept and the rest are bred from the fitter towers, for 200 generations. The run saves a log and the best tower.</figcaption>
         </figure>
         <figure class="shot media">
           <div class="vid">
@@ -305,7 +305,7 @@
           <figcaption>How the tool works, step by step, on one of the hackathon sketches, followed by a screen recording of the tool in Rhino.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="images/sketch-to-solids-flowchart.webp" width="1505" height="1901" loading="lazy" decoding="async"
+          <img src="images/sketch-to-3d-workflow.webp" width="1600" height="546" loading="lazy" decoding="async"
                alt="Flow chart: draw a sketch, load the image, build a wall mask from the pen colours, seal the walls, turn the spaces between them into cells, trace each cell, drop the cells at the border, make closed Rhino curves, then scale them, extrude them by colour and cap them into closed solids.">
           <figcaption>The workflow for plain line drawings. The lines act as walls and each space they enclose is traced as a closed curve. Spaces open to the edge, such as roads, are dropped before the curves are extruded.</figcaption>
         </figure>
@@ -446,7 +446,7 @@
       </dl>
       <div class="side">
         <figure class="shot">
-          <img src="images/reclamation-grown-structure.webp" width="1600" height="1125" loading="lazy" decoding="async"
+          <img src="images/reclamation-grown-structure.webp" width="1600" height="1127" loading="lazy" decoding="async"
                alt="A grey model of the Isle of Dogs ringed by a dense, cell-like structure, with tall columns rising to platforms.">
           <figcaption>The structure grown by the cellular automaton around the Isle of Dogs: dense at its base, open at its top.</figcaption>
         </figure>
@@ -518,7 +518,7 @@
       <button type="button" class="cover" data-page="cover">
         <img src="images/pages/s01.webp" width="1400" height="991" loading="lazy" decoding="async"
              alt="The front cover of my portfolio: a line drawing of a folded surface, with my name, Architecture Portfolio, and Selected works 2019 to 2026.">
-        <span class="pill frost">Open the book</span>
+        <span class="pill frost">Open portfolio</span>
       </button>
       <ol class="toc" aria-label="Projects in the book">
         <li><button type="button" data-page="6"><span>Surrogate Models of Residential Energy Use</span><b>6</b></button></li>
@@ -561,7 +561,7 @@
     <li><a href="https://www.linkedin.com/in/kledina-s-96063718b" target="_blank" rel="noopener">LinkedIn</a></li>
     <li><a href="https://github.com/KledinaSallaku" target="_blank" rel="noopener">GitHub</a></li>
     <li><a href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
-    <li><a href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio</a></li>
+    <li><a href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Full architectural &amp; computational portfolio</a></li>
   </ul>
   <p class="note">Visits to this page are counted with GoatCounter, without cookies.</p>
 </footer>
