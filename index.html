@@ -16,7 +16,9 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!-- Every detail still to complete is marked "[FILL IN: ...]" (amber on the page). Search this file for FILL IN. -->
+<!-- Every detail still to complete is marked "[FILL IN: ...]" (amber on the page). Search this file for FILL IN.
+     The project texts come from the computational chapter of the portfolio (printed pages 4 to 53). Those pages
+     themselves are in images/pages and open as a book (book.js) from the buttons with data-page="N". -->
 <a class="skip" href="#main">Skip to the projects</a>
 
 <header class="site-head wrap">
@@ -24,7 +26,8 @@
     <p class="lab">Kledina Sallaku</p>
     <h1>AI &amp; Computational Projects</h1>
   </div>
-  <nav class="links" aria-label="Links to my main portfolio">
+  <nav class="links" aria-label="Links">
+    <a class="pill" href="#portfolio-pages">Portfolio pages <span aria-hidden="true">&#8595;</span></a>
     <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio <span aria-hidden="true">&#8599;</span></a>
     <a class="pill" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
     <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
@@ -51,31 +54,52 @@
     <div class="project-body">
       <dl class="facts">
         <dt>The problem</dt>
-        <dd>Full energy simulations of a home are slow. Designers need fast, reliable estimates early on, while the design can still change.</dd>
+        <dd>Every new home in the UK needs an official energy calculation, the Standard Assessment Procedure (SAP). It is carried out only after the design decisions that decide its result have been made. Designers need fast, reliable estimates early on, while the design can still change.</dd>
 
         <dt>What I built</dt>
         <dd>
-          <p>A surrogate model is a fast stand-in for a slow simulation: it learns from past results so that it can estimate new ones quickly.</p>
-          <p>I compared neural networks (models that learn patterns from examples) with simpler curve-fitting, or regression, models for predicting a home&rsquo;s energy use.</p>
+          <p>A surrogate model is a fast stand-in for a full calculation: it learns from past results so that it can estimate new ones instantly.</p>
+          <p>I compared four models of increasing complexity: three regression (curve-fitting) models, called first-order, pure-quadratic and log-linear, and a neural network (a model that learns patterns from examples) with one hidden layer. All four had identical data, test splits and scaling.</p>
           <p>I also ran a sensitivity analysis, which shows which design inputs change the result most, and checked where each model can and can&rsquo;t be trusted. That meant mapping its applicability domain (the range of homes it has learned from) and testing extrapolation (how it behaves on homes outside that range).</p>
-          <p>Data: a dataset of 669 homes, <mark class="fill">[FILL IN: how I&rsquo;m allowed to credit the data partner]</mark>.</p>
-          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python</span> <mark class="fill">[FILL IN: libraries]</mark></p>
+          <p>The result is a prediction tool for the dwelling emission rate (DER), the carbon dioxide a home is expected to emit per square metre of floor each year. It checks every prediction before trusting it.</p>
+          <p>Data: 669 homes with SAP calculations, provided by XCO2 Energy Ltd, cleaned to 656 homes with 36 inputs each. A further 11 unrealistic homes were held out for testing.</p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">MATLAB</span> <span class="tag">Excel</span> <mark class="fill">[FILL IN: your brief also lists Python. Keep it only if you used it here, with its libraries]</mark></p>
         </dd>
 
         <dt>How it was tested</dt>
-        <dd><mark class="fill">[FILL IN: key accuracy metrics / main findings]</mark></dd>
+        <dd>
+          <p>Each model was tested on homes it had not seen, using cross-validation: holding back part of the data in turn to test on. The test homes were chosen in three ways: at random, in file order and in blocks. A final test asked for predictions on the 11 unrealistic homes.</p>
+          <table class="mini">
+            <caption>Typical prediction error for DER (RMSE), in kg CO&#8322; per m&sup2; per year. Lower is better.</caption>
+            <thead><tr><th scope="col">Test homes</th><th scope="col">First-order regression</th><th scope="col">Neural network</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chosen at random</th><td>1.55</td><td>1.64</td></tr>
+              <tr><th scope="row">In file order</th><td>2.53</td><td>2.66</td></tr>
+              <tr><th scope="row">11 unrealistic homes</th><td>48.35</td><td>48.98</td></tr>
+            </tbody>
+          </table>
+          <p>A global and a local sensitivity analysis (Sobol indices and Monte Carlo sampling) ranked the 36 inputs by their effect on each result.</p>
+        </dd>
 
         <dt>Outcome</dt>
         <dd>
+          <p>A simple first-order model predicted real homes as accurately as the neural network. The network&rsquo;s extra capacity only paid off when unrealistic homes were added to its training data.</p>
+          <p>No model could be trusted far outside its training data. Checking each input&rsquo;s range on its own did not catch the risky homes; their distance from the training homes, across all inputs at once, did. So the tool runs three checks before showing a prediction: every input is within its training range, the home is close enough to a home the model learned from, and the predicted DER is within the range seen in training (&minus;1.56 to 25.91).</p>
+          <p>Heating and hot-water inputs mattered far more than window areas, for every result.</p>
           <p>Awarded the Alistair Turner Prize <span class="nowrap">2025&ndash;26</span> at The Bartlett, UCL (<a href="https://www.ucl.ac.uk/bartlett/news/2026/sep/bartlett-autumn-show-2026-prizewinners" target="_blank" rel="noopener">official announcement</a>).</p>
-          <p><mark class="fill">[FILL IN: results, and what the model makes possible]</mark></p>
         </dd>
       </dl>
-      <figure class="shot">
-        <img src="images/surrogate-applicability-domain.webp" width="1070" height="876" loading="lazy" decoding="async"
-             alt="Scatter plot of the training homes. Green regions mark the model's applicability domain; red diamonds mark unrealistic test homes.">
-        <figcaption>Where the model can be trusted. Green: homes whose inputs resemble the training data and whose predictions stay within the range it has seen. Dots: training homes. Red diamonds: unrealistic test homes.</figcaption>
-      </figure>
+      <div class="side">
+        <figure class="shot">
+          <img src="images/surrogate-applicability-domain.webp" width="1070" height="876" loading="lazy" decoding="async"
+               alt="Scatter plot of the training homes. Green regions mark the model's applicability domain; red diamonds mark unrealistic test homes.">
+          <figcaption>Where the model can be trusted. Green: homes whose inputs resemble the training data and whose predictions stay within the range it has seen. Dots: training homes. Red diamonds: unrealistic test homes.</figcaption>
+        </figure>
+        <button type="button" class="book-link" data-page="6">
+          <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
+          <span><span class="lab">See it in my portfolio</span>Surrogate Models of Residential Energy Use, pages 6&ndash;13</span>
+        </button>
+      </div>
     </div>
   </article>
 
@@ -92,31 +116,56 @@
     <div class="project-body">
       <dl class="facts">
         <dt>The problem</dt>
-        <dd><mark class="fill">[FILL IN: one sentence]</mark></dd>
+        <dd>Most computer-generated tower designs stop at the outer shape: a form is optimised, and the flats, corridors and cores are left for later. SOMA asks whether a tower&rsquo;s programme (what each space is used for), apartments and circulation can be generated together with its shape, within the sunlight limits of a dense site in east London.</dd>
 
         <dt>What I built</dt>
         <dd>
           <p>A neuroevolution pipeline. Instead of training a neural network on examples, the system evolves the network&rsquo;s settings, keeping the versions that produce better designs.</p>
-          <p>A neural network (a multi-layer perceptron, or MLP) generates the layout. Scoring logic assigns the programme, meaning what each space is used for. A* pathfinding, the route-finding method behind many maps and games, carves the corridors. NSGA-II, a multi-objective optimisation algorithm that searches for the best trade-offs between several goals at once, evolves the design.</p>
-          <p>Each design is described by a genome, the list of numbers that defines it, with about 12,800 variables <mark class="fill">[FILL IN: check this number. Your portfolio&rsquo;s page for this project gives 32,512 network weights plus two core-position values]</mark>.</p>
+          <p>Five algorithms work as one chain, each solving one design problem and handing its result to the next:</p>
+          <ol>
+            <li>A solar envelope sets the largest volume the tower can fill without blocking its neighbours&rsquo; sunlight.</li>
+            <li>Stigmergy assigns the programme. Seven agents coordinate through traces they leave behind, as ants do with scent trails, and settle into territories of lobby, retail, offices and housing.</li>
+            <li>A neural network (a multi-layer perceptron, or MLP) reads those territories floor by floor and decides where to build. A decoder groups the cells into apartments sized to UK space standards.</li>
+            <li>A* pathfinding, the route-finding method behind many maps and games, carves the corridors that connect every apartment to the core (the lifts and stairs).</li>
+            <li>NSGA-II, a multi-objective optimisation algorithm that searches for the best trade-offs between several goals at once, evolves the network and the core&rsquo;s position.</li>
+          </ol>
+          <p>Each design is described by a genome, the list of numbers that defines it: 32,512 network weights plus the two coordinates of the core.</p>
+          <p>A weighting tool then lets a developer, a resident or a planner pick the tower that suits them, and the chosen design is rebuilt from predefined modular units.</p>
           <p>My role: <mark class="fill">[FILL IN]</mark></p>
-          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python (NumPy, pymoo)</span> <span class="tag">Rhino 8 / GhPython</span></p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python (NumPy, Numba, Tinygrad, pymoo)</span> <span class="tag">Rhino 8 / Grasshopper / GhPython</span> <span class="tag">Solar Toolbox</span></p>
         </dd>
 
         <dt>How it was tested</dt>
-        <dd><mark class="fill">[FILL IN: how SOMA was tested or validated]</mark></dd>
+        <dd>
+          <p>Two evolution runs: 300 generations of 50 towers, and 200 generations of 100. Every tower was scored on five objectives, with targets grounded in five existing residential towers:</p>
+          <ul>
+            <li>fill ratio: 0.8 of the available cells used;</li>
+            <li>compactness: volume over envelope surface, below 0.75;</li>
+            <li>corridors: the longest path to the core, as short as possible;</li>
+            <li>daylight: no apartment without sun;</li>
+            <li>net-to-gross: 82% of the floor area as apartments.</li>
+          </ul>
+          <p>In both runs fill improved, most in the longer run. Compactness drifted the wrong way, corridors got longer, more apartments went without sun, and net-to-gross changed little. In the final population, 44 of the 50 towers were non-dominated: no other tower beat them on every objective.</p>
+        </dd>
 
         <dt>Outcome</dt>
         <dd>
-          <p>Exhibited at the Bartlett Autumn Show 2026 as three 3D-printed towers. Three phases of the process were projection-mapped onto them: the solar envelope (the largest volume a building can fill without blocking its neighbours&rsquo; sunlight), stigmergy (agents that coordinate through traces they leave behind, as ants do with scent trails) and post-processing (refining the result into a finished model).</p>
+          <p>The main lesson: with five objectives nearly every tower is a trade-off, so the pressure to improve fades. Designing the objectives matters as much as the algorithm.</p>
+          <p>Exhibited at the Bartlett Autumn Show 2026 as three 3D-printed towers, with three phases of the process projection-mapped onto them: the solar envelope, stigmergy and post-processing (refining the result into a finished model).</p>
           <p><a href="https://autumn2026.bartlettarchucl.com/architectural-computation-2026/suchan-kledina-weihang" target="_blank" rel="noopener">See the project on the Bartlett Autumn Show website</a></p>
         </dd>
       </dl>
-      <figure class="shot dark">
-        <img src="images/soma-projection-mapped-towers.webp" width="1600" height="1188" loading="lazy" decoding="async"
-             alt="Three 3D-printed tower models on a dark table, with coloured light projected onto them.">
-        <figcaption>The three 3D-printed towers at the Bartlett Autumn Show 2026, with phases of the process projected onto them.</figcaption>
-      </figure>
+      <div class="side">
+        <figure class="shot dark">
+          <img src="images/soma-projection-mapped-towers.webp" width="1600" height="1188" loading="lazy" decoding="async"
+               alt="Three 3D-printed tower models on a dark table, with coloured light projected onto them.">
+          <figcaption>The three 3D-printed towers at the Bartlett Autumn Show 2026, with phases of the process projected onto them.</figcaption>
+        </figure>
+        <button type="button" class="book-link" data-page="20">
+          <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
+          <span><span class="lab">See it in my portfolio</span>Emergence Tower, pages 20&ndash;29</span>
+        </button>
+      </div>
     </div>
   </article>
 
@@ -126,32 +175,48 @@
       <p class="num" aria-hidden="true">03</p>
       <div>
         <h2 id="p3-title">Genetic algorithm for tower massing on a Tirana site</h2>
+        <p class="lab meta">Individual project &middot; 2026</p>
         <p class="summary">A tool that evolves tower shapes for a site in Tirana, weighing floor space against sun.</p>
       </div>
     </header>
     <div class="project-body">
       <dl class="facts">
         <dt>The problem</dt>
-        <dd><mark class="fill">[FILL IN: who it&rsquo;s for and why it matters]</mark></dd>
+        <dd>A tower in central Tirana has to reach a floor-area ratio (FAR) of 6.0, meaning six times its plot area in floor space, under an 85&nbsp;m height limit. In Tirana&rsquo;s Mediterranean climate, winter sun is an asset and summer sun a liability, and the neighbouring buildings shade each facade.</dd>
 
         <dt>What I built</dt>
         <dd>
           <p>A genetic algorithm is a search method modelled on natural selection: it scores many candidate designs, keeps the best, combines and mutates them, and repeats.</p>
-          <p>I wrote one in C# inside Grasshopper, the visual scripting tool of the 3D modelling software Rhino. It evolves tapered tower forms and balances three things: floor-area ratio (how much floor space a building provides compared with the size of its plot), solar gain and avoidance (taking in sun when it helps and keeping it out when it overheats), and shading impact on neighbours <mark class="fill">[FILL IN: check this. The fitness function in your portfolio scores floor-area ratio, height and winter and summer sun on the tower&rsquo;s own facades, with the neighbours shading it; it has no score for the tower shading its neighbours]</mark>.</p>
-          <p class="tech"><span class="lab">Tech</span> <span class="tag">C#</span> <span class="tag">Rhino / Grasshopper</span></p>
+          <p>I wrote one in C# inside Grasshopper, the visual scripting tool of the 3D modelling software Rhino. It evolves tapered tower forms, 64 towers over 200 generations. Each tower is described by just 12 numbers, which set how far each corner of the base and the roof moves inwards and how high each roof corner rises.</p>
+          <p>Each tower is scored on five weighted terms: its floor-area ratio against the target, a heavy penalty for missing it, its height, and the sun on its facades, with winter sun rewarded and summer sun penalised. The sun is traced as rays from local weather data, with the neighbouring buildings casting shade.</p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">C#</span> <span class="tag">Rhino / Grasshopper</span> <span class="tag">EPW weather data</span></p>
         </dd>
 
         <dt>How it was tested</dt>
-        <dd><mark class="fill">[FILL IN: how the results were tested or validated]</mark></dd>
+        <dd>
+          <p>Five runs from different random starts, under the same weights. All five met the FAR target of 6.0, yet they settled into three climate strategies: sun-catching, balanced and sun-avoiding. Winter sun on the facades ranged from 13.7 to 58.5&nbsp;kWh/m&sup2; while the scores stayed between 2.11 and 2.62: height and floor area decide the score, and avoiding summer sun only breaks ties.</p>
+          <p>Early test runs found a loophole. The algorithm pulled a single roof corner up to full height, an unbuildable spike that scored well on sun. A hard rule now rejects any tower whose roof corners differ in height by more than 8&nbsp;m.</p>
+          <p>Three re-weightings then tested how the weights move the form.</p>
+        </dd>
 
         <dt>Outcome</dt>
-        <dd><mark class="fill">[FILL IN]</mark></dd>
+        <dd>
+          <p>Changing the weights changes the form: more reward for height builds a tall pyramid, and a heavier summer-sun penalty leaves a short block in shadow.</p>
+          <p>Every run is logged generation by generation and saved as a 3D model, so the tool builds a catalogue of massings rather than a single answer. A physical model was 3D-printed.</p>
+          <p><a href="https://autumn2026.bartlettarchucl.com/architectural-computation-2026/kledina-sallaku" target="_blank" rel="noopener">See the project on the Bartlett Autumn Show website</a></p>
+        </dd>
       </dl>
-      <figure class="shot">
-        <img src="images/tirana-ga-tower-generation.webp" width="1600" height="1139" loading="lazy" decoding="async"
-             alt="A grid of purple tapered tower forms produced by the genetic algorithm, with one tower shown among the surrounding buildings of the site.">
-        <figcaption>A population of evolved tower forms, and one tower placed in the Tirana site model.</figcaption>
-      </figure>
+      <div class="side">
+        <figure class="shot">
+          <img src="images/tirana-ga-tower-generation.webp" width="1600" height="1139" loading="lazy" decoding="async"
+               alt="A grid of purple tapered tower forms produced by the genetic algorithm, with one tower shown among the surrounding buildings of the site.">
+          <figcaption>A population of evolved tower forms, and one tower placed in the Tirana site model.</figcaption>
+        </figure>
+        <button type="button" class="book-link" data-page="30">
+          <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
+          <span><span class="lab">See it in my portfolio</span>Evolving Tower Morphologies, pages 30&ndash;35</span>
+        </button>
+      </div>
     </div>
   </article>
 
@@ -183,40 +248,232 @@
         <dt>Outcome</dt>
         <dd><mark class="fill">[FILL IN]</mark></dd>
       </dl>
-      <figure class="shot">
-        <div class="slot" role="img" aria-label="Image to come">[FILL IN: image or short video of the sketch-to-3D tool]</div>
-      </figure>
+      <div class="side">
+        <figure class="shot">
+          <div class="slot" role="img" aria-label="Image to come">[FILL IN: image or short video of the sketch-to-3D tool]</div>
+        </figure>
+      </div>
     </div>
   </article>
 
-  <!-- 05 (optional) ------------------------------------------------------------------------------------------------ -->
-  <article class="project" id="project-5" aria-labelledby="p5-title">
+  <!-- 05 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="voxel-towers" aria-labelledby="p5-title">
     <header class="project-head">
       <p class="num" aria-hidden="true">05</p>
       <div>
-        <h2 id="p5-title"><mark class="fill">[FILL IN: optional generative-AI / LLM project, or delete this section]</mark></h2>
-        <p class="summary"><mark class="fill">[FILL IN: one-line summary in plain language]</mark></p>
+        <h2 id="p5-title">Towers generated by a neural network and evolved for sun and daylight</h2>
+        <p class="lab meta">Group project, team of four &middot; 2025</p>
+        <p class="summary">A neural network that designs a tower floor by floor, evolved by a genetic algorithm to cut solar radiation while keeping daylight.</p>
       </div>
     </header>
     <div class="project-body">
       <dl class="facts">
         <dt>The problem</dt>
-        <dd><mark class="fill">[FILL IN: who it&rsquo;s for and why it matters]</mark></dd>
+        <dd>High-rise schemes on London&rsquo;s Isle of Dogs are judged on daylight and summer overheating long after their overall shape is fixed. Parametric workflows, where a model is driven by a set of adjustable values, search only a narrow family of forms, and neural networks in design are mostly used to predict results rather than to design. The project tests whether a neural network can be the form generator itself.</dd>
+
         <dt>What I built</dt>
         <dd>
-          <p><mark class="fill">[FILL IN: the approach in plain words]</mark></p>
-          <p class="tech"><span class="lab">Tech</span> <mark class="fill">[FILL IN]</mark></p>
+          <p>A small neural network (a perceptron with 100 inputs, 64 hidden units and 100 outputs) turns each floor, a 10&nbsp;&times;&nbsp;10 grid of cells, into the next one, stacking 20 floors into a tower of voxels (3D pixels).</p>
+          <p>The network&rsquo;s 12,800 weights are its genome. NSGA-II, the multi-objective genetic algorithm also used in SOMA, evolves them: 50 towers over 100 generations.</p>
+          <p>Every tower is scored on three objectives: solar radiation and daylight factor (how much daylight reaches inside, compared with outside), both simulated with the GPU-accelerated tool Cyclops, and built volume against a target. A facade fill-ratio constraint sets how porous the envelope is.</p>
+          <p>My role: <mark class="fill">[FILL IN]</mark></p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python</span> <span class="tag">Tinygrad</span> <span class="tag">pymoo (NSGA-II)</span> <span class="tag">Rhino 7 / Grasshopper</span> <span class="tag">Cyclops</span></p>
         </dd>
+
         <dt>How it was tested</dt>
-        <dd><mark class="fill">[FILL IN]</mark></dd>
+        <dd>
+          <p>5,000 towers were evaluated. Compared with 100 untrained networks, the best evolved tower cut average solar radiation from 14.4 to 6.7 as the share of filled cells rose from 0.24 to its 0.5 target. Daylight fell with it, from 0.085 to 0.037: the cost of the denser form.</p>
+          <p>The two environmental objectives conflict, since daylight rises only with radiation. The Pareto front, the set of best trade-offs, runs from open, bright towers to compact, self-shading ones.</p>
+        </dd>
+
         <dt>Outcome</dt>
-        <dd><mark class="fill">[FILL IN]</mark></dd>
+        <dd>
+          <p>A working loop in which a neural network generates the form instead of predicting its performance, with a genetic algorithm steering it.</p>
+          <p>The search was still moving at generation 100: none of the three objectives had levelled off, so longer runs would help.</p>
+        </dd>
       </dl>
-      <figure class="shot">
-        <div class="slot" role="img" aria-label="Image to come">[FILL IN: image or short video]</div>
-      </figure>
+      <div class="side">
+        <figure class="shot">
+          <img src="images/voxel-towers-across-generations.webp" width="1600" height="1040" loading="lazy" decoding="async"
+               alt="An isometric grid of about a hundred small grey towers made of cubes, arranged by generation and by rank.">
+          <figcaption>The best ten towers at ten generations, out of 5,000 evaluated. The forms grow more diverse as the three objectives pull in different directions.</figcaption>
+        </figure>
+        <button type="button" class="book-link" data-page="14">
+          <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
+          <span><span class="lab">See it in my portfolio</span>Neuroevolutionary Voxel Towers, pages 14&ndash;19</span>
+        </button>
+      </div>
     </div>
   </article>
+
+  <!-- 06 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="sun-apertures" aria-labelledby="p6-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">06</p>
+      <div>
+        <h2 id="p6-title">Sun Apertures: a sun-responsive canopy written in C#</h2>
+        <p class="lab meta">Individual project &middot; Introduction to Programming for Architecture and Design, The Bartlett, UCL</p>
+        <p class="summary">A roof canopy whose openings close as the sun strikes them more directly, built by four C# components.</p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd>Can a few lines of code tune a roof to the sun? Each student was given one plot on a shared site map, where each pixel is one square metre, and the sun&rsquo;s directions for London in June.</dd>
+
+        <dt>What I built</dt>
+        <dd>
+          <p>Four C# components in Grasshopper that build the roof instead of drawing it.</p>
+          <p>The first finds the plot on the site map by its colour and raises a canopy over it: a ridge climbing from 0.7&nbsp;m at its ends to 10&nbsp;m at its crest, lifted at one corner by an attractor point. The second reads 390 sun directions: 13 hourly positions on each of 30 days.</p>
+          <p>The third cuts the surface into a checkerboard of 522 triangular panels and turns each into a frame around an opening, raised like a small pyramid. The more directly the sun strikes a panel, the more its opening closes.</p>
+          <p>The fourth joins the panels into one mesh and writes it out as plain text, so that every student&rsquo;s roof can be imported into one shared canopy over the whole site.</p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">C#</span> <span class="tag">Rhino / Grasshopper</span> <span class="tag">Blender (renders)</span></p>
+        </dd>
+
+        <dt>How it was tested</dt>
+        <dd>
+          <p>The canopy was played through a June day in London. At 10:00, 20% of the roof is open. At 13:00 the south slope, facing the sun, almost closes, and only 14% lets light through. At 19:00, with the sun low in the west, 44% stands open.</p>
+          <p>Eight controls, such as the ridge&rsquo;s height and width, the number of panels and the depth of the pyramids, were each turned through their range to show what they do.</p>
+        </dd>
+
+        <dt>Outcome</dt>
+        <dd>A roof that changes through the day without changing its form, tightest at midday and widest in the evening, built entirely from code.</dd>
+      </dl>
+      <div class="side">
+        <figure class="shot">
+          <img src="images/sun-apertures-openings.webp" width="1600" height="680" loading="lazy" decoding="async"
+               alt="Three plans of the canopy at 10:00, 13:00 and 19:00, marked 20%, 14% and 44% open, beside a view from under the canopy with spots of sunlight on the ground.">
+          <figcaption>The openings in plan at 10:00, 13:00 and 19:00: tightest at midday, widest in the evening. Right: under the canopy at 13:00, each pyramid a light well.</figcaption>
+        </figure>
+        <button type="button" class="book-link" data-page="36">
+          <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
+          <span><span class="lab">See it in my portfolio</span>Sun Apertures, pages 36&ndash;41</span>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 07 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="reclamation-of-time" aria-labelledby="p7-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">07</p>
+      <div>
+        <h2 id="p7-title">The Reclamation of Time: a seawall grown with cellular automata</h2>
+        <p class="lab meta">Group project, team of four &middot; B-Pro Workshop 2, The Bartlett, UCL</p>
+        <p class="summary">A seawall structure for London&rsquo;s Isle of Dogs, grown layer by layer by a cellular automaton instead of being drawn.</p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd>The Isle of Dogs, a symbol of modern London, was once marshland, and its history is one of flooding: rising tides and heavy rain still threaten its future. Rather than defending the present, the project looks back. What if we could go back in time, and a structure taking its form from the river&rsquo;s outline had existed then?</dd>
+
+        <dt>What I built</dt>
+        <dd>
+          <p>A cellular automaton is a grid of cells that switch on or off, step by step, by simple rules about their neighbours. Ours ran in Unity, seeded with the river&rsquo;s outline drawn in pixels, and grew the structure layer by layer, each generation stacked above the last.</p>
+          <p>Every live cell is then replaced by one component: two half arches that combine into arcade-like spaces. Filled with greenery or solid material, the lower parts act as a seawall. The upper parts stay open, collecting rainwater and holding green, multifunctional spaces.</p>
+          <p>The project was visualised with the AI image tools Google Gemini and Midjourney.</p>
+          <p>My role: <mark class="fill">[FILL IN]</mark></p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">Unity (C#)</span> <span class="tag">Rhino</span> <span class="tag">Google Gemini</span> <span class="tag">Midjourney</span></p>
+        </dd>
+
+        <dt>How it was tested</dt>
+        <dd>
+          <p>Four grid sizes and several heights were tested with a chess-pattern seed; a grid of 100&nbsp;&times;&nbsp;100 cells, 45 layers high, showed the greatest potential.</p>
+          <p>Seed images were then compared at three image thresholds. The river&rsquo;s outline was chosen, so that the structure takes its form from the site itself.</p>
+          <p>Twenty-four rules were each tested on one set of layers, to see how they shape density and void. Three were then combined over three layer ranges: dense at the base, where the structure works as a seawall, and light at the top, where it collects rain.</p>
+        </dd>
+
+        <dt>Outcome</dt>
+        <dd>A structure grown bottom-up by simple local rules and steered top-down by choosing which rules apply at which height. It imagines the island as it might have been: an isle that forgot to sink.</dd>
+      </dl>
+      <div class="side">
+        <figure class="shot">
+          <img src="images/reclamation-grown-structure.webp" width="1600" height="1125" loading="lazy" decoding="async"
+               alt="A grey model of the Isle of Dogs ringed by a dense, cell-like structure, with tall columns rising to platforms.">
+          <figcaption>The structure grown by the cellular automaton around the Isle of Dogs: dense at its base, open at its top.</figcaption>
+        </figure>
+        <button type="button" class="book-link" data-page="42">
+          <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
+          <span><span class="lab">See it in my portfolio</span>The Reclamation of Time, pages 42&ndash;45</span>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 08 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="urban-morphology" aria-labelledby="p8-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">08</p>
+      <div>
+        <h2 id="p8-title">Urban Morphology Generation: public-space scenarios from city data</h2>
+        <p class="lab meta">MSc thesis in Architecture &middot; Epoka University, Tirana &middot; 2023</p>
+        <p class="summary">A parametric model that generates neighbourhood layouts from measured city data and ranks them by the quality of their public space.</p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd>Studies that generate city layouts mostly measure buildings, plots and streets; very few take open space into account. This thesis builds a framework for generating and judging neighbourhoods from the perspective of public space. It is applied to Astir, a new neighbourhood at the south-west edge of Tirana, on an 11.9-hectare plot.</dd>
+
+        <dt>What I built</dt>
+        <dd>
+          <p>Three existing sites in Astir were mapped in QGIS mapping software, from OpenStreetMap data corrected against drone and satellite images. Every parcel, street, building and open space was measured, and the averages of the three sites became the numbers the model is fed.</p>
+          <p>A parametric model in Grasshopper, built with the Urbano and DeCodingSpaces toolkits, generates streets, parcels, building footprints and heights from those numbers. Every value is a slider: the measured context sets the defaults, and the designer can change them.</p>
+          <p>Six public-space scenarios branch from the same model: courtyards, local piazzas, random parks, the smallest parcels turned into parks, a boulevard and a central park.</p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">QGIS</span> <span class="tag">OpenStreetMap</span> <span class="tag">Grasshopper (Urbano, DeCodingSpaces)</span> <span class="tag">depthmapX</span> <span class="tag">Excel</span></p>
+        </dd>
+
+        <dt>How it was tested</dt>
+        <dd>
+          <p>Each scenario was scored on density and open space: building coverage (GSI), floor area (FSI) and open space (OSR), each measured against the site area, plus the areas of streets, courtyards and parks. All six meet the municipality&rsquo;s 45% coverage, but all six exceed its FSI of 2.5, because the context they were built from does; the floor range is a slider, and 6 to 10 floors would bring it down.</p>
+          <p>Visibility was measured in depthmapX as isovist fields. An isovist is the area visible from one point; computed for every point of the open space, it becomes a field.</p>
+        </dd>
+
+        <dt>Outcome</dt>
+        <dd>
+          <p>On density and open space alone, the random-parks scenario would win, with the most open space (69%) and the most park land (22,000&nbsp;m&sup2;). Visibility changed the answer. The central-park scenario is less open (65%) but the best seen, with up to 29,206&nbsp;m&sup2; visible from a single point, because one park at the heart of the plot opens views along every street that meets it.</p>
+          <p>The central park became the proposal: the quality of open space outweighs its size.</p>
+          <p><a href="https://dspace.epoka.edu.al/handle/1/2577" target="_blank" rel="noopener">Read the full thesis</a></p>
+        </dd>
+      </dl>
+      <div class="side">
+        <figure class="shot">
+          <img src="images/urban-six-scenarios.webp" width="1600" height="753" loading="lazy" decoding="async"
+               alt="Six axonometric neighbourhood layouts with pink buildings and green open spaces, each beside a small plan. The central-park layout is outlined.">
+          <figcaption>The six public-space scenarios on the same plot. The central park, outlined, became the proposal.</figcaption>
+        </figure>
+        <button type="button" class="book-link" data-page="46">
+          <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
+          <span><span class="lab">See it in my portfolio</span>Urban Morphology Generation, pages 46&ndash;53</span>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- the portfolio pages as a book ---------------------------------------------------------------------------------- -->
+  <section class="book" id="portfolio-pages" aria-labelledby="book-title">
+    <div class="book-head">
+      <h2 id="book-title">The portfolio pages</h2>
+      <p class="summary">The computational chapter of my portfolio, pages 4 to 53, exactly as printed. Turn the pages, and zoom in on any of them to read it.</p>
+    </div>
+    <div class="book-body">
+      <button type="button" class="cover" data-page="4">
+        <img src="images/pages/s04.webp" width="2800" height="991" loading="lazy" decoding="async"
+             alt="The opening spread of the computational chapter: projection-mapped tower models on the left, the list of seven projects on the right.">
+        <span class="pill">Open the book</span>
+      </button>
+      <ol class="toc" aria-label="Projects in the book">
+        <li><button type="button" data-page="6"><span>Surrogate Models of Residential Energy Use</span><b>6</b></button></li>
+        <li><button type="button" data-page="14"><span>Neuroevolutionary Voxel Towers</span><b>14</b></button></li>
+        <li><button type="button" data-page="20"><span>Emergence Tower</span><b>20</b></button></li>
+        <li><button type="button" data-page="30"><span>Evolving Tower Morphologies</span><b>30</b></button></li>
+        <li><button type="button" data-page="36"><span>Sun Apertures</span><b>36</b></button></li>
+        <li><button type="button" data-page="42"><span>The Reclamation of Time</span><b>42</b></button></li>
+        <li><button type="button" data-page="46"><span>Urban Morphology Generation</span><b>46</b></button></li>
+      </ol>
+    </div>
+  </section>
 
   <!-- skills -------------------------------------------------------------------------------------------------------- -->
   <section class="skills" aria-labelledby="skills-title">
@@ -229,8 +486,12 @@
       <li>Surrogate modelling</li>
       <li>Multi-objective optimisation (NSGA-II)</li>
       <li>Genetic algorithms</li>
+      <li>Cellular automata and agent-based systems</li>
+      <li>Sensitivity analysis</li>
+      <li>Environmental simulation</li>
+      <li>Parametric modelling</li>
       <li>Rhino / Grasshopper</li>
-      <li class="open"><mark class="fill">[FILL IN: e.g. LLM APIs, prompt design, automation tools I&rsquo;ve actually used]</mark></li>
+      <li>GIS mapping (QGIS)</li>
     </ul>
   </section>
 
@@ -247,6 +508,46 @@
   </ul>
   <p class="note">Visits to this page are counted with GoatCounter, without cookies.</p>
 </footer>
+
+<!-- The book: the portfolio's computational pages, opened by the buttons above (book.js) -->
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="rbar">
+    <p class="lab" id="readerTitle"><span class="who">Kledina Sallaku &middot; </span>Portfolio pages 4&ndash;53</p>
+    <button type="button" class="lab box rclose" id="readerClose">Close</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="sheet" id="sheet">
+      <div class="paper"></div>
+      <canvas class="rest" id="rest" role="img" aria-label="Portfolio pages. Click to zoom, drag to turn."></canvas>
+      <canvas class="curl" id="curl" hidden aria-hidden="true"></canvas>
+      <div class="flip" id="flip" hidden>
+        <div class="h l" id="hL"><canvas id="cUL"></canvas><i class="tint" id="tUL"></i></div>
+        <div class="h r" id="hR"><canvas id="cUR"></canvas><i class="tint" id="tUR"></i></div>
+        <div class="leaf" id="leaf">
+          <div class="face front"><canvas id="cF"></canvas><i class="tint" id="tF"></i></div>
+          <div class="face back"><canvas id="cB"></canvas><i class="tint" id="tB"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroller" id="scroller" hidden></div>
+  </div>
+  <div class="rfoot" id="rfoot">
+    <span class="lab" id="where">Computational work</span>
+    <div class="dock box">
+      <button type="button" class="turn" id="prev" aria-label="Previous pages"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M21 6H1M6 1 1 6l5 5"/></svg></button>
+      <span class="pnum" id="pnum" aria-live="polite">4 &ndash; 5</span>
+      <button type="button" class="turn" id="next" aria-label="Next pages"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M16 1l5 5-5 5"/></svg></button>
+    </div>
+    <span class="lab hint" id="hint">Click to zoom</span>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+</div>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Enlarged pages">
+  <button type="button" class="lab box" id="zoomClose">Close</button>
+  <img id="zoomImg" alt="Portfolio pages, enlarged" draggable="false">
+</div>
+
+<script src="book.js" defer></script>
 <!-- Visit counter (GoatCounter): no cookies; the dashboard is at https://kledinasallaku.goatcounter.com -->
 <script data-goatcounter="https://kledinasallaku.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

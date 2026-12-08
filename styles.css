@@ -22,7 +22,19 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.reading { overflow: hidden; }          /* the page stays still behind the open book */
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -149,8 +161,10 @@ h2 {
     gap: 52px;
     align-items: start;
   }
-  .shot { position: sticky; top: 24px; }
+  .side { position: sticky; top: 24px; }
 }
+.side { display: grid; gap: 16px; justify-items: start; align-content: start; min-width: 0; }
+.side > .shot { width: 100%; }
 
 .facts { margin: 0; }
 .facts dt {
@@ -162,6 +176,40 @@ h2 {
 }
 .facts dd { margin: 0 0 24px; max-width: 36em; }
 .facts dd:last-child { margin-bottom: 0; }
+.facts ol, .facts ul { margin: 0 0 .8em; padding-left: 1.3em; }
+.facts li { margin-bottom: .35em; padding-left: .2em; }
+.facts li::marker { color: var(--accent); }
+
+/* a small table of results */
+.mini {
+  width: 100%;
+  margin: 4px 0 18px;
+  border-collapse: collapse;
+  font: 400 15px/1.4 var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.mini caption {
+  caption-side: top;
+  margin-bottom: 8px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--label);
+}
+.mini th, .mini td {
+  padding: 7px 0 7px 12px;
+  border-bottom: 1px solid var(--hair);
+  text-align: right;
+  vertical-align: bottom;
+}
+.mini th:first-child { padding-left: 0; text-align: left; }
+.mini thead th {
+  font: 500 11px/1.3 var(--text);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.mini tbody th { font-weight: 400; color: var(--ink); }
+.mini td { color: var(--ink); }
 .nowrap { white-space: nowrap; }
 
 .tech {
@@ -197,6 +245,33 @@ h2 {
   color: var(--label);
 }
 
+/* the button under each picture that opens the project's own pages in the book */
+.book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  padding: 11px 18px 11px 14px;
+  border: .5px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  text-align: left;
+  font: 400 16px/1.35 var(--text);
+  color: var(--ink);
+  transition: border-color .2s, color .2s;
+}
+.book-link:hover { border-color: var(--accent); color: var(--accent); }
+.book-link .lab { display: block; margin-bottom: 3px; font-size: 11px; }
+.book-ico {
+  flex: none;
+  width: 26px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
 /* ---------------------------------------------------------------- placeholders still to complete */
 mark.fill {
   padding: .04em .35em;
@@ -221,6 +296,194 @@ mark.fill {
   text-align: center;
 }
 
+/* ---------------------------------------------------------------- the portfolio pages */
+.book {
+  padding-block: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--hair);
+}
+.book-head { margin-bottom: clamp(22px, 3.2vw, 36px); }
+.book-body { display: grid; gap: 30px; }
+@media (min-width: 880px) {
+  .book-body {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+    gap: 52px;
+    align-items: center;
+  }
+}
+.cover { position: relative; display: block; width: 100%; }
+.cover img {
+  width: 100%;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--hair), 0 26px 60px -34px rgba(17, 17, 17, .34);
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.cover:hover img { transform: translateY(-3px); }
+.cover .pill { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); box-shadow: 0 10px 24px -14px rgba(58, 36, 124, .45); }
+.cover:hover .pill { border-color: var(--accent); color: var(--accent); }
+.toc { margin: 0; padding: 0; list-style: none; }
+.toc button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+  font: 300 clamp(22px, 2.3vw, 28px)/1.15 var(--display);
+  letter-spacing: .012em;
+  color: var(--ink);
+  transition: color .2s, border-color .2s;
+}
+.toc button:hover { color: var(--accent); border-color: var(--accent-soft); }
+.toc b { font-weight: 300; font-variant-numeric: tabular-nums; color: var(--grey); }
+
+/* ---------------------------------------------------------------- the book, opened over the page
+   The same reader as the main portfolio: one spread at a time with a page curl, a zoom for reading, and a list of
+   single pages on narrow upright screens. */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.box { border: .5px solid var(--line); border-radius: 10px; background: var(--paper); }
+.reader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* one column, never wider than the screen: a long title is cut short instead */
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--paper);
+  padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  animation: fade .3s ease both;
+}
+.rbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding-inline: clamp(0px, 1.6vw, 24px);
+}
+.rbar > .lab { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rclose { flex: none; padding: 10px 16px; color: var(--ink); transition: color .2s, border-color .2s; }
+.rclose:hover { color: var(--accent); border-color: var(--accent); }
+.stage { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.sheet { position: relative; width: var(--sw, 10px); height: var(--sh, 10px); }
+.paper {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--hair), 0 26px 60px -34px rgba(17, 17, 17, .34);
+}
+.rest { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
+.curl { position: absolute; z-index: 2; display: block; pointer-events: none; transition: opacity .18s ease; }   /* the turning page; larger than the sheet, as the page lifts off it */
+.flip { position: absolute; inset: 0; perspective: 2800px; perspective-origin: 50% 50%; pointer-events: none; }
+.h { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.h canvas, .face canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.h.l { left: 0; width: calc(50% + .5px); }
+.h.r { right: 0; width: calc(50% + .5px); }
+.leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; inset: 0; overflow: hidden; background: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.front { box-shadow: 1px 0 0 0 var(--hair); }
+.face.back { transform: rotateY(180deg); box-shadow: -1px 0 0 0 var(--hair); }
+.tint { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+.scroller {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 1px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair) transparent;
+}
+.pg {
+  flex: none;
+  display: block;
+  width: 100%;
+  aspect-ratio: 420 / 297;
+  background-color: var(--paper);
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px var(--hair);
+  cursor: zoom-in;
+}
+.rfoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 16px;
+  padding-top: 8px;
+  padding-inline: clamp(0px, 1.6vw, 24px);
+}
+.rfoot > .lab { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: 3px; }   /* a long title is cut short; it never moves the page arrows */
+.rfoot .hint { justify-self: end; }
+.dock { display: flex; align-items: center; gap: 2px; padding: 1px 4px; }
+.turn {
+  width: 44px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: var(--ink);
+  transition: opacity .25s, transform .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+.turn:hover:not(:disabled) { transform: scale(1.14); }
+.turn:disabled { opacity: .22; cursor: default; }
+.turn svg { display: block; width: 22px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.pnum {
+  min-width: 6.4ch;
+  font: 300 21px/1 var(--display);
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+  transition: opacity .3s;
+}
+.rfoot.loading .pnum { opacity: .3; }
+.prog { grid-column: 1 / -1; position: relative; height: 1px; margin-top: 6px; background: var(--hair); }
+.prog i { position: absolute; left: 0; top: 0; width: 0; height: 1px; background: var(--accent); transition: width .5s cubic-bezier(.42, .08, .2, 1); }
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  cursor: zoom-out;
+  touch-action: pan-x pan-y;
+  animation: fade .3s ease both;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair) transparent;
+}
+.zoom.drag { cursor: grabbing; }
+.zoom img {
+  display: block;
+  width: var(--zw, 200vw);
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+.zoom .lab {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  z-index: 2;
+  padding: 10px 16px;
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .rfoot { grid-template-columns: minmax(0, 1fr) auto; }
+  .rfoot .hint { display: none; }
+}
+@media (max-width: 520px) {
+  .rbar .who { display: none; }   /* on a phone the bar just says which pages these are */
+  /* the longer project titles take two lines here; the room for both is kept, so the pages never shift */
+  .rfoot > .lab:not(.hint) { display: flex; align-items: center; min-height: calc(2.7em + 6px); white-space: normal; }
+}
+
 /* ---------------------------------------------------------------- skills */
 .skills {
   padding-block: clamp(40px, 6vw, 64px);
@@ -242,7 +505,6 @@ mark.fill {
   font: 400 15.5px/1.35 var(--text);
   color: var(--ink);
 }
-.skill-list li.open { padding: 0; border: 0; }
 
 /* ---------------------------------------------------------------- footer */
 .site-foot {
@@ -266,5 +528,5 @@ mark.fill {
 .site-foot .note { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; color: var(--label); }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation-duration: .01ms !important; }
 }
