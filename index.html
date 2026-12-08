@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kledina Sallaku | AI &amp; Computational Projects</title>
+<meta name="description" content="Machine-learning, optimisation and AI-driven design prototypes by Kledina Sallaku, architect and computational designer.">
+<!-- Same setting as the main portfolio: search engines are asked not to list this page. Delete this line to let them. -->
+<meta name="robots" content="noindex">
+<meta name="author" content="Kledina Sallaku">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='white' stroke='%235e35b1' stroke-width='1.5'/%3E%3Cpath d='M10 22 22 10M14.5 10H22v7.5' fill='none' stroke='%235e35b1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@300;400;500&amp;family=Saira+Semi+Condensed:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Every detail still to complete is marked "[FILL IN: ...]" (amber on the page). Search this file for FILL IN. -->
+<a class="skip" href="#main">Skip to the projects</a>
+
+<header class="site-head wrap">
+  <div>
+    <p class="lab">Kledina Sallaku</p>
+    <h1>AI &amp; Computational Projects</h1>
+  </div>
+  <nav class="links" aria-label="Links to my main portfolio">
+    <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio <span aria-hidden="true">&#8599;</span></a>
+    <a class="pill" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
+    <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="intro" aria-label="About me">
+    <p>I&rsquo;m an architect and computational designer. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, where I studied as a Chevening Scholar and my thesis won the Alistair Turner Prize.</p>
+    <p>I build working prototypes, from machine-learning models to optimisation tools and AI-driven workflows, and turn complex problems into tools people can test and use.</p>
+  </section>
+
+  <!-- 01 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="home-energy" aria-labelledby="p1-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">01</p>
+      <div>
+        <h2 id="p1-title">Predicting home energy use with surrogate models</h2>
+        <p class="lab meta">MSc thesis &middot; Alistair Turner Prize <span class="nowrap">2025&ndash;26</span></p>
+        <p class="summary">Fast estimates of a home&rsquo;s energy use early in design, with checks on when those estimates can be trusted.</p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd>Full energy simulations of a home are slow. Designers need fast, reliable estimates early on, while the design can still change.</dd>
+
+        <dt>What I built</dt>
+        <dd>
+          <p>A surrogate model is a fast stand-in for a slow simulation: it learns from past results so that it can estimate new ones quickly.</p>
+          <p>I compared neural networks (models that learn patterns from examples) with simpler curve-fitting, or regression, models for predicting a home&rsquo;s energy use.</p>
+          <p>I also ran a sensitivity analysis, which shows which design inputs change the result most, and checked where each model can and can&rsquo;t be trusted. That meant mapping its applicability domain (the range of homes it has learned from) and testing extrapolation (how it behaves on homes outside that range).</p>
+          <p>Data: a dataset of 669 homes, <mark class="fill">[FILL IN: how I&rsquo;m allowed to credit the data partner]</mark>.</p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python</span> <mark class="fill">[FILL IN: libraries]</mark></p>
+        </dd>
+
+        <dt>How it was tested</dt>
+        <dd><mark class="fill">[FILL IN: key accuracy metrics / main findings]</mark></dd>
+
+        <dt>Outcome</dt>
+        <dd>
+          <p>Awarded the Alistair Turner Prize <span class="nowrap">2025&ndash;26</span> at The Bartlett, UCL (<a href="https://www.ucl.ac.uk/bartlett/news/2026/sep/bartlett-autumn-show-2026-prizewinners" target="_blank" rel="noopener">official announcement</a>).</p>
+          <p><mark class="fill">[FILL IN: results, and what the model makes possible]</mark></p>
+        </dd>
+      </dl>
+      <figure class="shot">
+        <img src="images/surrogate-applicability-domain.webp" width="1070" height="876" loading="lazy" decoding="async"
+             alt="Scatter plot of the training homes. Green regions mark the model's applicability domain; red diamonds mark unrealistic test homes.">
+        <figcaption>Where the model can be trusted. Green: homes whose inputs resemble the training data and whose predictions stay within the range it has seen. Dots: training homes. Red diamonds: unrealistic test homes.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- 02 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="soma" aria-labelledby="p2-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">02</p>
+      <div>
+        <h2 id="p2-title">SOMA: AI-generated residential tower massing</h2>
+        <p class="lab meta">Team project with Weihang Zeng and Suchan Kim &middot; Bartlett Autumn Show 2026</p>
+        <p class="summary">A chain of algorithms that designs a residential tower&rsquo;s shape, layout and corridors together, shown as three 3D-printed towers at the Bartlett Autumn Show 2026.</p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd><mark class="fill">[FILL IN: one sentence]</mark></dd>
+
+        <dt>What I built</dt>
+        <dd>
+          <p>A neuroevolution pipeline. Instead of training a neural network on examples, the system evolves the network&rsquo;s settings, keeping the versions that produce better designs.</p>
+          <p>A neural network (a multi-layer perceptron, or MLP) generates the layout. Scoring logic assigns the programme, meaning what each space is used for. A* pathfinding, the route-finding method behind many maps and games, carves the corridors. NSGA-II, a multi-objective optimisation algorithm that searches for the best trade-offs between several goals at once, evolves the design.</p>
+          <p>Each design is described by a genome, the list of numbers that defines it, with about 12,800 variables <mark class="fill">[FILL IN: check this number. Your portfolio&rsquo;s page for this project gives 32,512 network weights plus two core-position values]</mark>.</p>
+          <p>My role: <mark class="fill">[FILL IN]</mark></p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python (NumPy, pymoo)</span> <span class="tag">Rhino 8 / GhPython</span></p>
+        </dd>
+
+        <dt>How it was tested</dt>
+        <dd><mark class="fill">[FILL IN: how SOMA was tested or validated]</mark></dd>
+
+        <dt>Outcome</dt>
+        <dd>
+          <p>Exhibited at the Bartlett Autumn Show 2026 as three 3D-printed towers. Three phases of the process were projection-mapped onto them: the solar envelope (the largest volume a building can fill without blocking its neighbours&rsquo; sunlight), stigmergy (agents that coordinate through traces they leave behind, as ants do with scent trails) and post-processing (refining the result into a finished model).</p>
+          <p><a href="https://autumn2026.bartlettarchucl.com/architectural-computation-2026/suchan-kledina-weihang" target="_blank" rel="noopener">See the project on the Bartlett Autumn Show website</a></p>
+        </dd>
+      </dl>
+      <figure class="shot dark">
+        <img src="images/soma-projection-mapped-towers.webp" width="1600" height="1188" loading="lazy" decoding="async"
+             alt="Three 3D-printed tower models on a dark table, with coloured light projected onto them.">
+        <figcaption>The three 3D-printed towers at the Bartlett Autumn Show 2026, with phases of the process projected onto them.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- 03 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="tirana-tower" aria-labelledby="p3-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">03</p>
+      <div>
+        <h2 id="p3-title">Genetic algorithm for tower massing on a Tirana site</h2>
+        <p class="summary">A tool that evolves tower shapes for a site in Tirana, weighing floor space against sun.</p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd><mark class="fill">[FILL IN: who it&rsquo;s for and why it matters]</mark></dd>
+
+        <dt>What I built</dt>
+        <dd>
+          <p>A genetic algorithm is a search method modelled on natural selection: it scores many candidate designs, keeps the best, combines and mutates them, and repeats.</p>
+          <p>I wrote one in C# inside Grasshopper, the visual scripting tool of the 3D modelling software Rhino. It evolves tapered tower forms and balances three things: floor-area ratio (how much floor space a building provides compared with the size of its plot), solar gain and avoidance (taking in sun when it helps and keeping it out when it overheats), and shading impact on neighbours <mark class="fill">[FILL IN: check this. The fitness function in your portfolio scores floor-area ratio, height and winter and summer sun on the tower&rsquo;s own facades, with the neighbours shading it; it has no score for the tower shading its neighbours]</mark>.</p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">C#</span> <span class="tag">Rhino / Grasshopper</span></p>
+        </dd>
+
+        <dt>How it was tested</dt>
+        <dd><mark class="fill">[FILL IN: how the results were tested or validated]</mark></dd>
+
+        <dt>Outcome</dt>
+        <dd><mark class="fill">[FILL IN]</mark></dd>
+      </dl>
+      <figure class="shot">
+        <img src="images/tirana-ga-tower-generation.webp" width="1600" height="1139" loading="lazy" decoding="async"
+             alt="A grid of purple tapered tower forms produced by the genetic algorithm, with one tower shown among the surrounding buildings of the site.">
+        <figcaption>A population of evolved tower forms, and one tower placed in the Tirana site model.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- 04 ---------------------------------------------------------------------------------------------------------- -->
+  <article class="project" id="sketch-to-3d" aria-labelledby="p4-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">04</p>
+      <div>
+        <h2 id="p4-title">Sketch-to-3D massing tool</h2>
+        <p class="lab meta">Hawkins\Brown AEC hackathon &middot; Team project</p>
+        <p class="summary">Turning a hand sketch into a 3D model of a building&rsquo;s overall shape.</p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd><mark class="fill">[FILL IN: who it&rsquo;s for and why it matters]</mark></dd>
+
+        <dt>What I built</dt>
+        <dd>
+          <p>A tool that turns hand sketches into 3D massing models: simple block models that show a building&rsquo;s overall shape and size. It was built as a team project at the Hawkins\Brown AEC hackathon (AEC stands for architecture, engineering and construction).</p>
+          <p>My role: <mark class="fill">[FILL IN]</mark></p>
+          <p class="tech"><span class="lab">Tech</span> <mark class="fill">[FILL IN]</mark></p>
+        </dd>
+
+        <dt>How it was tested</dt>
+        <dd><mark class="fill">[FILL IN]</mark></dd>
+
+        <dt>Outcome</dt>
+        <dd><mark class="fill">[FILL IN]</mark></dd>
+      </dl>
+      <figure class="shot">
+        <div class="slot" role="img" aria-label="Image to come">[FILL IN: image or short video of the sketch-to-3D tool]</div>
+      </figure>
+    </div>
+  </article>
+
+  <!-- 05 (optional) ------------------------------------------------------------------------------------------------ -->
+  <article class="project" id="project-5" aria-labelledby="p5-title">
+    <header class="project-head">
+      <p class="num" aria-hidden="true">05</p>
+      <div>
+        <h2 id="p5-title"><mark class="fill">[FILL IN: optional generative-AI / LLM project, or delete this section]</mark></h2>
+        <p class="summary"><mark class="fill">[FILL IN: one-line summary in plain language]</mark></p>
+      </div>
+    </header>
+    <div class="project-body">
+      <dl class="facts">
+        <dt>The problem</dt>
+        <dd><mark class="fill">[FILL IN: who it&rsquo;s for and why it matters]</mark></dd>
+        <dt>What I built</dt>
+        <dd>
+          <p><mark class="fill">[FILL IN: the approach in plain words]</mark></p>
+          <p class="tech"><span class="lab">Tech</span> <mark class="fill">[FILL IN]</mark></p>
+        </dd>
+        <dt>How it was tested</dt>
+        <dd><mark class="fill">[FILL IN]</mark></dd>
+        <dt>Outcome</dt>
+        <dd><mark class="fill">[FILL IN]</mark></dd>
+      </dl>
+      <figure class="shot">
+        <div class="slot" role="img" aria-label="Image to come">[FILL IN: image or short video]</div>
+      </figure>
+    </div>
+  </article>
+
+  <!-- skills -------------------------------------------------------------------------------------------------------- -->
+  <section class="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills and tools</h2>
+    <ul class="skill-list">
+      <li>Python</li>
+      <li>C#</li>
+      <li>MATLAB</li>
+      <li>Neural networks</li>
+      <li>Surrogate modelling</li>
+      <li>Multi-objective optimisation (NSGA-II)</li>
+      <li>Genetic algorithms</li>
+      <li>Rhino / Grasshopper</li>
+      <li class="open"><mark class="fill">[FILL IN: e.g. LLM APIs, prompt design, automation tools I&rsquo;ve actually used]</mark></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot wrap">
+  <p class="lab">Get in touch</p>
+  <ul>
+    <li><a href="mailto:kledinasallaku@outlook.com">kledinasallaku@outlook.com</a></li>
+    <li><a href="https://www.linkedin.com/in/kledina-s-96063718b" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/KledinaSallaku" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+    <li><a href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio</a></li>
+  </ul>
+  <p class="note">Visits to this page are counted with GoatCounter, without cookies.</p>
+</footer>
+<!-- Visit counter (GoatCounter): no cookies; the dashboard is at https://kledinasallaku.goatcounter.com -->
+<script data-goatcounter="https://kledinasallaku.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
