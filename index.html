@@ -17,7 +17,7 @@
 </head>
 <body>
 <!-- Every detail still to complete is marked "[FILL IN: ...]" (amber on the page). Search this file for FILL IN.
-     The project texts come from the computational chapter of the portfolio (printed pages 4 to 53). Those pages
+     The project texts come from the pages extracted from the main portfolio (printed pages 4 to 53). Those pages
      themselves are in images/pages and open as a book (book.js) from the buttons with data-page="N". -->
 <a class="skip" href="#main">Skip to the projects</a>
 
@@ -29,7 +29,7 @@
     <div class="hero-top">
       <p class="lab">Kledina Sallaku</p>
       <nav class="links" aria-label="Links">
-        <a class="pill" href="#portfolio-pages">Portfolio pages <span aria-hidden="true">&#8595;</span></a>
+        <a class="pill" href="#selected-pages">Selected pages <span aria-hidden="true">&#8595;</span></a>
         <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio <span aria-hidden="true">&#8599;</span></a>
         <a class="pill" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
         <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
@@ -42,7 +42,7 @@
       <p>I build working prototypes, from machine-learning models to optimisation tools and AI-driven workflows, and turn complex problems into tools people can test and use.</p>
       <div class="acts">
         <a class="cap frost" id="toProjects" href="#main">See the projects</a>
-        <button type="button" class="cap frost" data-page="cover">Open the portfolio pages</button>
+        <button type="button" class="cap frost" data-page="cover">Open the selected pages</button>
       </div>
     </div>
     <div class="hero-foot">
@@ -464,11 +464,11 @@
     </div>
   </article>
 
-  <!-- the portfolio pages as a book ---------------------------------------------------------------------------------- -->
-  <section class="book" id="portfolio-pages" aria-labelledby="book-title">
+  <!-- the selected pages as a book ------------------------------------------------------------------------------------ -->
+  <section class="book" id="selected-pages" aria-labelledby="book-title">
     <div class="book-head">
-      <h2 id="book-title">The portfolio pages</h2>
-      <p class="summary">The computational chapter of my portfolio, pages 4 to 53, between its front and back covers, exactly as printed. Turn the pages, and zoom in on any of them to read it.</p>
+      <h2 id="book-title">Selected pages</h2>
+      <p class="summary">Pages extracted from my main portfolio that showcase my computational skills.</p>
     </div>
     <div class="book-body">
       <button type="button" class="cover" data-page="cover">
@@ -522,16 +522,16 @@
   <p class="note">Visits to this page are counted with GoatCounter, without cookies.</p>
 </footer>
 
-<!-- The book: the portfolio's computational pages, opened by the buttons above (book.js) -->
+<!-- The book: the selected pages, opened by the buttons above (book.js) -->
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
   <div class="rbar">
-    <p class="lab" id="readerTitle"><span class="who">Kledina Sallaku &middot; </span>Portfolio pages 4&ndash;53</p>
+    <p class="lab" id="readerTitle"><span class="who">Kledina Sallaku &middot; </span>Selected pages</p>
     <button type="button" class="lab box rclose" id="readerClose">Close</button>
   </div>
   <div class="stage" id="stage">
     <div class="sheet" id="sheet">
       <div class="paper"></div>
-      <canvas class="rest" id="rest" role="img" aria-label="Portfolio pages. Click to zoom, drag to turn."></canvas>
+      <canvas class="rest" id="rest" role="img" aria-label="Selected pages. Click to zoom, drag to turn."></canvas>
       <canvas class="curl" id="curl" hidden aria-hidden="true"></canvas>
       <div class="flip" id="flip" hidden>
         <div class="h l" id="hL"><canvas id="cUL"></canvas><i class="tint" id="tUL"></i></div>
@@ -557,7 +557,7 @@
 </div>
 <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Enlarged pages">
   <button type="button" class="lab box" id="zoomClose">Close</button>
-  <img id="zoomImg" alt="Portfolio pages, enlarged" draggable="false">
+  <img id="zoomImg" alt="The pages, enlarged" draggable="false">
 </div>
 
 <script src="book.js" defer></script>
