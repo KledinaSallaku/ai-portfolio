@@ -1,4 +1,4 @@
-/* The computational chapter of the portfolio (printed pages 4 to 53) between the portfolio's covers, as a book turned
+/* The selected pages, between the covers, as a book turned
    and zoomed as on the main portfolio site. Any button outside the book with data-page="N" (a printed page number, or
    "cover") opens it there, and an address ending in #p20 (or #cover) does the same; Close or the Back button shuts it
    again. On narrow upright screens the pages are a scrolling list instead of spreads. The pictures are copied from the
@@ -8,7 +8,7 @@
 (function () {
 'use strict';
 const COUNT = 27, LAST = COUNT - 1;       // the cover, the 25 spreads s04 to s28, the back cover
-const PAGE0 = 4, PAGES = 50;              // printed pages 4 to 53
+const PAGE0 = 4, PAGES = 50;              // the selected pages, by their printed numbers
 const ITEMS = PAGES + 2;                  // the page list on narrow screens: the covers and every page
 const RATIO = 840 / 297;                  // a spread of two A3 landscape pages
 const FILE = i => (i === 0 ? 1 : (i === LAST ? 44 : i + 3));   // sheet 0 is s01, sheet 1 is s04, the last one is s44
@@ -368,7 +368,7 @@ function buildPages() {
     } else d.style.backgroundImage = '';
   }), { root: scroller, rootMargin: '160% 0px' });
   const frag = document.createDocumentFragment();
-  for (let k = 0; k < ITEMS; k++) {                     // row 0 is the cover, the last row the back cover, the rest pages 4 to 53
+  for (let k = 0; k < ITEMS; k++) {                     // row 0 is the cover, the last row the back cover, the rest the selected pages
     const d = document.createElement('button');
     d.type = 'button'; d.className = 'pg'; d.dataset.k = k;
     if (k === 0 || k === ITEMS - 1) {

@@ -17,7 +17,7 @@
 </head>
 <body>
 <!-- Every detail still to complete is marked "[FILL IN: ...]" (amber on the page). Search this file for FILL IN.
-     The project texts come from the pages extracted from the main portfolio (printed pages 4 to 53). Those pages
+     The project texts come from the selected pages, extracted from the main portfolio. Those pages
      themselves are in images/pages and open as a book (book.js) from the buttons with data-page="N". -->
 <a class="skip" href="#main">Skip to the projects</a>
 
@@ -108,6 +108,14 @@
                alt="Flow diagram of the research: data on 656 realistic homes, four models of increasing complexity, experiments that vary the test and training data, sensitivity analysis, and a prediction tool for DER with validity checks.">
           <figcaption>The research method. Data on 656 homes train four models, from simple to a neural network. The tests grow harder step by step, the inputs are ranked by their effect, and the result is a DER prediction tool with validity checks.</figcaption>
         </figure>
+        <figure class="shot media tall">
+          <div class="vid">
+            <video src="video/surrogate-thesis.mp4" poster="video/surrogate-thesis.webp" width="720" height="1280"
+                   muted loop playsinline preload="none" controls
+                   aria-label="One-minute video of the thesis: the data, the models, the experiments, the interpretation and the tool."></video>
+          </div>
+          <figcaption>The thesis in one minute, in five parts: the data, the models, the experiments, the interpretation and the tool.</figcaption>
+        </figure>
         <button type="button" class="book-link" data-page="6">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
           <span><span class="lab">See it in my portfolio</span>Surrogate Models of Residential Energy Use, pages 6&ndash;13</span>
@@ -117,11 +125,11 @@
   </article>
 
   <!-- 02 ---------------------------------------------------------------------------------------------------------- -->
-  <article class="project" id="soma" aria-labelledby="p2-title">
+  <article class="project" id="emergence-tower" aria-labelledby="p2-title">
     <header class="project-head">
       <p class="num" aria-hidden="true">02</p>
       <div>
-        <h2 id="p2-title">SOMA: AI-generated residential tower massing</h2>
+        <h2 id="p2-title">Emergence Tower: AI-generated residential tower massing</h2>
         <p class="lab meta">Team project with Weihang Zeng and Suchan Kim &middot; Bartlett Autumn Show 2026</p>
         <p class="summary">A chain of algorithms that designs a residential tower&rsquo;s shape, layout and corridors together, shown as three 3D-printed towers at the Bartlett Autumn Show 2026.</p>
       </div>
@@ -129,7 +137,7 @@
     <div class="project-body">
       <dl class="facts">
         <dt>The problem</dt>
-        <dd>Most computer-generated tower designs stop at the outer shape: a form is optimised, and the flats, corridors and cores are left for later. SOMA asks whether a tower&rsquo;s programme (what each space is used for), apartments and circulation can be generated together with its shape, within the sunlight limits of a dense site in east London.</dd>
+        <dd>Most computer-generated tower designs stop at the outer shape: a form is optimised, and the flats, corridors and cores are left for later. This project asks whether a tower&rsquo;s programme (what each space is used for), apartments and circulation can be generated together with its shape, within the sunlight limits of a dense site in east London.</dd>
 
         <dt>What I built</dt>
         <dd>
@@ -173,6 +181,14 @@
           <img src="images/emergence-project-workflow.webp" width="1600" height="570" loading="lazy" decoding="async"
                alt="Workflow diagram: a solar envelope, then stigmergy, neural network, decoder, A* algorithm and genetic algorithm in a repeating loop with new genomes fed back, then result selection and post-processing. Above each step, the tower at that stage.">
           <figcaption>The workflow. A solar envelope sets the volume the tower may fill. Stigmergy, the neural network, the decoder, A* and the genetic algorithm then run in a loop, feeding each new genome back in. Finally one result is selected and refined.</figcaption>
+        </figure>
+        <figure class="shot media tall">
+          <div class="vid">
+            <video src="video/emergence-towers.mp4" poster="video/emergence-towers.webp" width="576" height="1024"
+                   muted loop playsinline preload="none" controls
+                   aria-label="Video of the three 3D-printed towers on a mirrored base, with the stages of the process projected onto them."></video>
+          </div>
+          <figcaption>The three 3D-printed towers, with the stages of the process projected onto them.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="20">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -225,6 +241,14 @@
                alt="A grid of purple tapered tower forms produced by the genetic algorithm, with one tower shown among the surrounding buildings of the site.">
           <figcaption>A population of evolved tower forms, and one tower placed in the Tirana site model.</figcaption>
         </figure>
+        <figure class="shot media">
+          <div class="vid">
+            <video src="video/ga-tower-live.mp4" poster="video/ga-tower-live.webp" width="1920" height="940"
+                   muted loop playsinline preload="none" controls
+                   aria-label="Video of the genetic algorithm running: a grid of 64 purple towers changing over 200 generations, beside charts of fitness, floor-area ratio against the target, diversity and seasonal sun."></video>
+          </div>
+          <figcaption>The genetic algorithm running: 64 towers evolving over 200 generations, with live charts of fitness, floor-area ratio against the target of 6, the population&rsquo;s diversity, and winter and summer sun on the best tower.</figcaption>
+        </figure>
         <button type="button" class="book-link" data-page="30">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
           <span><span class="lab">See it in my portfolio</span>Evolving Tower Morphologies, pages 30&ndash;35</span>
@@ -240,7 +264,7 @@
       <div>
         <h2 id="p4-title">Sketch-to-3D massing tool</h2>
         <p class="lab meta">Hawkins\Brown AEC hackathon &middot; Team project</p>
-        <p class="summary">Turning a hand sketch into a 3D model of a building&rsquo;s overall shape.</p>
+        <p class="summary">A tool that turns a coloured hand sketch into a 3D block model in Rhino, with each building&rsquo;s height set by its use and by a point you can move.</p>
       </div>
     </header>
     <div class="project-body">
@@ -250,20 +274,40 @@
 
         <dt>What I built</dt>
         <dd>
-          <p>A tool that turns hand sketches into 3D massing models: simple block models that show a building&rsquo;s overall shape and size. It was built as a team project at the Hawkins\Brown AEC hackathon (AEC stands for architecture, engineering and construction).</p>
+          <p>A tool that turns a hand sketch into a 3D massing model: a simple block model that shows each building&rsquo;s footprint and height. It was built as a team project at the Hawkins\Brown AEC hackathon (AEC stands for architecture, engineering and construction).</p>
+          <p>You draw each building&rsquo;s outline by hand, on paper or a tablet, and the pen colour sets its use: green for residential, blue for commercial, red for mixed use and black for undefined.</p>
+          <p>One Python script inside Grasshopper does the rest. It reads an image of the sketch with OpenCV, an image-processing library, and sorts the pen lines by colour. It closes small gaps in the hand-drawn lines, fills in each outline and traces its edge as one closed curve. Each curve is then scaled to metres and extruded into a closed solid, with floors 3&nbsp;m high for residential, 4.5&nbsp;m for commercial and 5&nbsp;m for mixed use.</p>
+          <p>A point in the model sets the number of floors. Buildings nearest to it get the fewest, and those furthest away the most, between a minimum and a maximum that you choose.</p>
+          <p>The same file holds a version for plain line drawings. There the lines act as walls, and each space they enclose becomes a building. Spaces open to the edge of the page, such as roads, are left out.</p>
           <p>My role: <mark class="fill">[FILL IN]</mark></p>
-          <p class="tech"><span class="lab">Tech</span> <mark class="fill">[FILL IN]</mark></p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python</span> <span class="tag">OpenCV</span> <span class="tag">NumPy</span> <span class="tag">Rhino 8 / Grasshopper</span></p>
         </dd>
 
         <dt>How it was tested</dt>
-        <dd><mark class="fill">[FILL IN]</mark></dd>
+        <dd>
+          <p>First on phone photos of a single square drawn in black pen, then on full sketches with dozens of buildings drawn in red, blue and green pen.</p>
+          <p>Hand-drawn lines rarely close, and an open line is traced along both of its edges, giving a thin double outline instead of a shape. So the script closes small gaps and fills in each outline before tracing it, so that each shape gives a single closed curve. How strongly it closes gaps is set with a slider, to suit rough sketches.</p>
+        </dd>
 
         <dt>Outcome</dt>
-        <dd><mark class="fill">[FILL IN]</mark></dd>
+        <dd>
+          <p>A working tool in Rhino: a sketch becomes a block model with floors, and moving the point recalculates the heights, as the screen recording in the video shows.</p>
+          <p><mark class="fill">[FILL IN: any result or feedback from the hackathon]</mark></p>
+        </dd>
       </dl>
       <div class="side">
+        <figure class="shot media">
+          <div class="vid">
+            <video src="video/sketch-to-3d.mp4" poster="video/sketch-to-3d.webp" width="1920" height="1080"
+                   muted loop playsinline preload="none" controls
+                   aria-label="Explainer video: a coloured hand sketch is split by colour, each outline is filled in and traced, the outlines are extruded into buildings, a point sets their heights, and a screen recording shows the tool in Rhino and Grasshopper."></video>
+          </div>
+          <figcaption>How the tool works, step by step, on one of the hackathon sketches, followed by a screen recording of the tool in Rhino.</figcaption>
+        </figure>
         <figure class="shot">
-          <div class="slot" role="img" aria-label="Image to come">[FILL IN: image or short video of the sketch-to-3D tool]</div>
+          <img src="images/sketch-to-solids-flowchart.webp" width="1505" height="1901" loading="lazy" decoding="async"
+               alt="Flow chart: draw a sketch, load the image, build a wall mask from the pen colours, seal the walls, turn the spaces between them into cells, trace each cell, drop the cells at the border, make closed Rhino curves, then scale them, extrude them by colour and cap them into closed solids.">
+          <figcaption>The workflow for plain line drawings. The lines act as walls and each space they enclose is traced as a closed curve. Spaces open to the edge, such as roads, are dropped before the curves are extruded.</figcaption>
         </figure>
       </div>
     </div>
@@ -287,7 +331,7 @@
         <dt>What I built</dt>
         <dd>
           <p>A small neural network (a perceptron with 100 inputs, 64 hidden units and 100 outputs) turns each floor, a 10&nbsp;&times;&nbsp;10 grid of cells, into the next one, stacking 20 floors into a tower of voxels (3D pixels).</p>
-          <p>The network&rsquo;s 12,800 weights are its genome. NSGA-II, the multi-objective genetic algorithm also used in SOMA, evolves them: 50 towers over 100 generations.</p>
+          <p>The network&rsquo;s 12,800 weights are its genome. NSGA-II, the multi-objective genetic algorithm also used in Emergence Tower, evolves them: 50 towers over 100 generations.</p>
           <p>Every tower is scored on three objectives: solar radiation and daylight factor (how much daylight reaches inside, compared with outside), both simulated with the GPU-accelerated tool Cyclops, and built volume against a target. A facade fill-ratio constraint sets how porous the envelope is.</p>
           <p>My role: <mark class="fill">[FILL IN]</mark></p>
           <p class="tech"><span class="lab">Tech</span> <span class="tag">Python</span> <span class="tag">Tinygrad</span> <span class="tag">pymoo (NSGA-II)</span> <span class="tag">Rhino 7 / Grasshopper</span> <span class="tag">Cyclops</span></p>
@@ -562,6 +606,7 @@
 
 <script src="book.js" defer></script>
 <script src="cube.js" defer></script>
+<script src="media.js" defer></script>
 <!-- Visit counter (GoatCounter): no cookies; the dashboard is at https://kledinasallaku.goatcounter.com -->
 <script data-goatcounter="https://kledinasallaku.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
