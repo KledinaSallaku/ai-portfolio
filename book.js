@@ -1,16 +1,18 @@
-/* The computational chapter of the portfolio (printed pages 4 to 53) as a book, turned and zoomed as on the main
-   portfolio site. Any button outside the book with data-page="N" (a printed page number) opens it at that page, and an
-   address ending in #p20 opens it at page 20; Close or the Back button shuts it again. On narrow upright screens the
-   pages are a scrolling list instead of spreads. The pictures are images/pages/sNN.webp (2800 px per spread) and
-   zNN.webp (5600 px, for zoom and sharp screens), copied from the portfolio's own page files: sheet NN holds the
-   printed pages 2NN-4 and 2NN-3. */
+/* The computational chapter of the portfolio (printed pages 4 to 53) between the portfolio's covers, as a book turned
+   and zoomed as on the main portfolio site. Any button outside the book with data-page="N" (a printed page number, or
+   "cover") opens it there, and an address ending in #p20 (or #cover) does the same; Close or the Back button shuts it
+   again. On narrow upright screens the pages are a scrolling list instead of spreads. The pictures are copied from the
+   portfolio's own page files in images/pages: s01 is the cover and s44 the back cover (one page each, 1400 px), and
+   s04 to s28 are the spreads (2800 px), sheet NN holding the printed pages 2NN-4 and 2NN-3. The z files are the same
+   at twice the size, for zoom and sharp screens. */
 (function () {
 'use strict';
-const FIRST = 4;                          // file number of the first sheet: s04 holds pages 4 and 5
-const COUNT = 25, LAST = COUNT - 1;       // sheets s04 to s28
-const PAGE0 = 2 * FIRST - 4;              // printed number of the first page (4)
-const PAGES = COUNT * 2;                  // 50 pages
+const COUNT = 27, LAST = COUNT - 1;       // the cover, the 25 spreads s04 to s28, the back cover
+const PAGE0 = 4, PAGES = 50;              // printed pages 4 to 53
+const ITEMS = PAGES + 2;                  // the page list on narrow screens: the covers and every page
 const RATIO = 840 / 297;                  // a spread of two A3 landscape pages
+const FILE = i => (i === 0 ? 1 : (i === LAST ? 44 : i + 3));   // sheet 0 is s01, sheet 1 is s04, the last one is s44
+const isSingle = i => i === 0 || i === LAST;                   // a cover is one page, not a spread
 const SECTIONS = [                        // where each project starts, for the label under the book
   { title: 'Computational work', page: 4 },
   { title: 'Surrogate Models of Residential Energy Use', page: 6 },
@@ -33,9 +35,13 @@ const tints = { ul: $('#tUL'), ur: $('#tUR'), f: $('#tF'), b: $('#tB') };
 let cur = 0, painted = false, busy = false, pending = null, heading = null, mode = '', sheetW = 0, sheetH = 0, upT = 0, swiped = 0;
 let open = false, fromPage = false, opener = null;
 const aim = () => (pending !== null ? pending : (heading !== null ? heading : cur));   // where the reader is heading, turns in progress included
-const url = (i, tier) => 'images/pages/' + tier + String(i + FIRST).padStart(2, '0') + '.webp';
-const leftPage = i => PAGE0 + 2 * i;
-const sheetOf = page => Math.max(0, Math.min(LAST, Math.floor((page - PAGE0) / 2)));
+const url = (i, tier) => 'images/pages/' + tier + String(FILE(i)).padStart(2, '0') + '.webp';
+const leftPage = i => PAGE0 + 2 * (i - 1);                     // the printed number of a spread's left page
+/* a place in the book: a printed page number, or 'cover' */
+const sheetOf = t => (t === 'cover' ? 0 : Math.max(1, Math.min(LAST - 1, Math.floor((t - PAGE0) / 2) + 1)));
+const itemOf = t => (t === 'cover' ? 0 : Math.max(1, Math.min(PAGES, t - PAGE0 + 1)));        // its row in the page list
+const itemOfSheet = i => (i === 0 ? 0 : (i === LAST ? ITEMS - 1 : leftPage(i) - PAGE0 + 1));
+const target = v => (v === 'cover' ? 'cover' : +v);
 function labelFor(page) { let t = SECTIONS[0].title; for (const s of SECTIONS) { if (s.page <= page) t = s.title; } return t; }
 
 /* ---- pictures */
@@ -60,9 +66,10 @@ function fit(c, w, h) {
   if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
   const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, pw, ph); return g;
 }
-function paintHalf(c, im, side) {
-  const g = fit(c, sheetW / 2, sheetH), sw = im.naturalWidth / 2;
-  g.drawImage(im, side === 'L' ? 0 : sw, 0, sw, im.naturalHeight, 0, 0, c.width, c.height);
+function paintHalf(c, im, i, side) {
+  const g = fit(c, sheetW / 2, sheetH);
+  if (isSingle(i)) g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, 0, 0, c.width, c.height);
+  else { const sw = im.naturalWidth / 2; g.drawImage(im, side === 'L' ? 0 : sw, 0, sw, im.naturalHeight, 0, 0, c.width, c.height); }
 }
 /* a light unsharp pass on a finished picture: after scaling, small text and hairlines keep their edge */
 function sharpen(c, a) {
@@ -81,8 +88,9 @@ function sharpen(c, a) {
 }
 /* fine: the picture is brought down to the screen's own pixels in halving steps (so no detail is skipped over) and then
    sharpened. Used with the large image once a spread has settled; the quick version shows first. */
-function paintRest(im, fine) {
-  const g = fit(rest, sheetW, sheetH);
+function paintRest(im, i, fine) {
+  rest.className = 'rest' + (i === 0 ? ' is-r' : (i === LAST ? ' is-l' : ''));      // the cover lies on the right, the back cover on the left
+  const g = fit(rest, isSingle(i) ? sheetW / 2 : sheetW, sheetH);
   let src = im, w = im.naturalWidth, h = im.naturalHeight;
   if (fine) {
     while (w > rest.width * 2.2) {
@@ -94,16 +102,28 @@ function paintRest(im, fine) {
   g.drawImage(src, 0, 0, w, h, 0, 0, rest.width, rest.height);
   if (fine) sharpen(rest, 0.2);
 }
+/* a closed book sits in the middle of the stage: the sheet slides by a quarter so the one page is centred, and the
+   paper under it narrows to that page */
+const shiftOf = i => (i === 0 ? -25 : (i === LAST ? 25 : 0));
+function frameFor(i, ms) {
+  sheet.style.setProperty('--turn', ms + 'ms');
+  sheet.style.setProperty('--shift', shiftOf(i) + '%');
+  sheet.style.setProperty('--pl', i === 0 ? '50%' : '0%');
+  sheet.style.setProperty('--pr', i === LAST ? '50%' : '0%');
+}
 
 /* ---- fallback where WebGL is missing: a rigid leaf turns about the spine, its front the right page of the earlier
    spread, its back the left page of the later one */
 async function turnFlat(to, fast) {
   const lo = Math.min(cur, to), hi = Math.max(cur, to), fwd = to > cur, dur = fast ? 400 : 820;
   const pair = await Promise.all([img(lo), img(hi)]), A = pair[0], B = pair[1];
-  paintHalf(cv.ul, A, 'L'); paintHalf(cv.ur, B, 'R');
-  paintHalf(cv.f, A, 'R'); paintHalf(cv.b, B, 'L');
+  $('#hL').style.visibility = lo === 0 ? 'hidden' : ''; $('#hR').style.visibility = hi === LAST ? 'hidden' : '';
+  if (lo !== 0) paintHalf(cv.ul, A, lo, 'L');
+  if (hi !== LAST) paintHalf(cv.ur, B, hi, 'R');
+  paintHalf(cv.f, A, lo, 'R'); paintHalf(cv.b, B, hi, 'L');
   leaf.style.transform = fwd ? 'rotateY(0deg)' : 'rotateY(-180deg)';
   flip.hidden = false; rest.style.visibility = 'hidden';
+  frameFor(to, dur);
   const o = { duration: dur, easing: 'cubic-bezier(.42,.08,.2,1)', fill: 'both', direction: fwd ? 'normal' : 'reverse' };
   const anims = [
     leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], o),
@@ -113,7 +133,7 @@ async function turnFlat(to, fast) {
     tints.ul.animate([{ opacity: 0 }, { opacity: 0.035 }], o)
   ];
   await anims[0].finished;
-  cur = to; paintRest(fwd ? B : A);
+  cur = to; paintRest(fwd ? B : A, to);
   rest.style.visibility = ''; flip.hidden = true; anims.forEach(a => a.cancel());
 }
 
@@ -225,11 +245,12 @@ void main() {
     const pw = Math.round(cw * d), ph = Math.round(ch * d);
     if (cvs.width !== pw || cvs.height !== ph) { cvs.width = pw; cvs.height = ph; }
   }
-  /* the leaf between spreads lo and hi: its front is lo's right page, its back hi's left page; under it lie lo's left and hi's right */
+  /* the leaf between spreads lo and hi: its front is lo's right page, its back hi's left page; under it lie lo's left and
+     hi's right. A cover is the whole of its picture, and nothing lies beside it. */
   function set(lo, hi, A, B) {
     if (!ok) return;
     const ta = texture(lo, A), tb = texture(hi, B);
-    now = { tl: ta, tr: tb, tf: ta, tb: tb, fuv: [0.5, 0.5], buv: [0, 0.5] };
+    now = { tl: lo === 0 ? null : ta, tr: hi === LAST ? null : tb, tf: ta, tb: tb, fuv: lo === 0 ? [0, 1] : [0.5, 0.5], buv: hi === LAST ? [0, 1] : [0, 0.5] };
   }
   const sm = (a, b, x) => { const q = Math.max(0, Math.min(1, (x - a) / (b - a))); return q * q * (3 - 2 * q); };
   function render(t) {
@@ -239,8 +260,8 @@ void main() {
     gl.viewport(0, 0, cvs.width, cvs.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(pageP.p); gl.bindVertexArray(vaoQuad); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(pageP.u.u_tex, 0);
     gl.uniform1f(pageP.u.u_c, c); gl.uniform1f(pageP.u.u_r, r); gl.uniform1f(pageP.u.u_al, al); gl.uniform1f(pageP.u.u_env, sm(0, 0.1, t) * (1 - sm(0.9, 1, t)));
-    gl.bindTexture(gl.TEXTURE_2D, now.tl); gl.uniform2f(pageP.u.u_uv, 0, 0.5); gl.uniform1f(pageP.u.u_side, -1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.bindTexture(gl.TEXTURE_2D, now.tr); gl.uniform2f(pageP.u.u_uv, 0.5, 0.5); gl.uniform1f(pageP.u.u_side, 1); gl.drawArrays(gl.TRIANGLE_STRIP, 4, 4);
+    if (now.tl) { gl.bindTexture(gl.TEXTURE_2D, now.tl); gl.uniform2f(pageP.u.u_uv, 0, 0.5); gl.uniform1f(pageP.u.u_side, -1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    if (now.tr) { gl.bindTexture(gl.TEXTURE_2D, now.tr); gl.uniform2f(pageP.u.u_uv, 0.5, 0.5); gl.uniform1f(pageP.u.u_side, 1); gl.drawArrays(gl.TRIANGLE_STRIP, 4, 4); }
     gl.useProgram(leafP.p); gl.bindVertexArray(vaoLeaf);
     gl.uniform1f(leafP.u.u_c, c); gl.uniform1f(leafP.u.u_r, r); gl.uniform1f(leafP.u.u_al, al); gl.uniform1f(leafP.u.u_settle, sm(0.8, 1, t));
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, now.tf); gl.uniform1i(leafP.u.u_front, 0);
@@ -258,18 +279,25 @@ void main() {
   };
 })();
 let curlHide = 0;
+function curlFrame(lo, hi, t) {                         // one moment of the turn; the book slides as its cover opens or closes
+  const u = t * t * (3 - 2 * t);
+  sheet.style.setProperty('--shift', (shiftOf(lo) + (shiftOf(hi) - shiftOf(lo)) * u) + '%');
+  sheet.style.setProperty('--pl', (lo === 0 ? 50 * (1 - u) : 0) + '%');
+  sheet.style.setProperty('--pr', (hi === LAST ? 50 * u : 0) + '%');
+  Curl.render(t);
+}
 function curlBegin(lo, hi, A, B, t) {
-  clearTimeout(curlHide);
+  clearTimeout(curlHide); sheet.style.setProperty('--turn', '0ms');
   Curl.size(sheetW, sheetH); Curl.set(lo, hi, A, B);
-  Curl.render(t); Curl.el.hidden = false; Curl.el.style.opacity = '1';
+  curlFrame(lo, hi, t); Curl.el.hidden = false; Curl.el.style.opacity = '1';
 }
 function curlEnd() { Curl.el.style.opacity = '0'; curlHide = setTimeout(() => { Curl.el.hidden = true; }, 200); }
-function curlRun(from, to, dur, out) {                  // out: ease out only, for a page let go of mid-turn
+function curlRun(lo, hi, from, to, dur, out) {          // out: ease out only, for a page let go of mid-turn
   return new Promise(res => {
     const t0 = performance.now();
     (function f(t) {
       const q = Math.min(1, Math.max(0, (t - t0) / dur)), e = out ? 1 - Math.pow(1 - q, 3) : (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
-      Curl.render(from + (to - from) * e);
+      curlFrame(lo, hi, from + (to - from) * e);
       if (q < 1) requestAnimationFrame(f); else res();
     })(t0);
   });
@@ -279,19 +307,19 @@ async function turn(to, fast) {
   const lo = Math.min(cur, to), hi = Math.max(cur, to), fwd = to > cur;
   const pair = await Promise.all([img(lo), img(hi)]);
   curlBegin(lo, hi, pair[0], pair[1], fwd ? 0 : 1);
-  await curlRun(fwd ? 0 : 1, fwd ? 1 : 0, fast ? 560 : 1150);
-  cur = to; paintRest(fwd ? pair[1] : pair[0]); curlEnd();
+  await curlRun(lo, hi, fwd ? 0 : 1, fwd ? 1 : 0, fast ? 560 : 1150);
+  cur = to; paintRest(fwd ? pair[1] : pair[0], to); curlEnd();
 }
 async function swap(to, instant) {
   const im = await img(to);
   if (!instant && painted) await rest.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out' }).finished;
-  cur = to; paintRest(im); painted = true;
+  frameFor(to, instant ? 0 : 380); cur = to; paintRest(im, to); painted = true;
   if (!instant) rest.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
 }
 async function go(to, o) {
   o = o || {};
   to = Math.max(0, Math.min(LAST, to | 0));
-  if (mode === 'pages') { scrollToPage(leftPage(to), o.instant); return; }
+  if (mode === 'pages') { scrollToItem(itemOfSheet(to), o.instant); return; }
   if (busy) { pending = to; return; }
   if (to === cur && painted && !o.force) return;
   busy = true; heading = to; foot.classList.add('loading');
@@ -306,8 +334,8 @@ async function go(to, o) {
 }
 function settle() {
   const l = leftPage(cur);
-  pnum.textContent = l + ' – ' + (l + 1);
-  where.textContent = labelFor(l);
+  pnum.textContent = cur === 0 ? 'Cover' : (cur === LAST ? 'Back' : l + ' – ' + (l + 1));
+  where.textContent = cur === 0 ? 'Cover' : (cur === LAST ? 'Back cover' : labelFor(l));
   prog.style.width = (cur / LAST * 100) + '%';
   prevBtn.disabled = cur === 0; nextBtn.disabled = cur === LAST;
   trim();
@@ -315,12 +343,12 @@ function settle() {
   if (Curl.ok && mode === 'spreads') setTimeout(() => { if (busy) return; [cur, cur + 1, cur - 1].forEach(i => { const im = ready.get('s' + i); if (im) Curl.warm(i, im); }); }, 180);   // textures ready before the next turn
   clearTimeout(upT);
   if (mode === 'spreads') {                             // once the spread has settled, redraw it from the image that has pixels to spare
-    const i = cur, need = sheetW * Math.min(window.devicePixelRatio || 1, 2);
-    const tier = 2800 >= need * 1.8 ? 's' : 'z';
+    const i = cur, need = (isSingle(i) ? sheetW / 2 : sheetW) * Math.min(window.devicePixelRatio || 1, 2);
+    const tier = (isSingle(i) ? 1400 : 2800) >= need * 1.8 ? 's' : 'z';
     upT = setTimeout(() => {
       img(i, tier).then(im => {
         if (i !== cur || busy || mode !== 'spreads' || !open) return;
-        paintRest(im, true);
+        paintRest(im, i, true);
         if (tier === 'z' && i < LAST) { const warm = new Image(); warm.src = url(i + 1, 'z'); }      // the next spread's large image, fetched ahead
       }, () => {});
     }, 240);
@@ -332,23 +360,33 @@ let pagesBuilt = false, io = null, scrollT = 0;
 function buildPages() {
   if (pagesBuilt) return; pagesBuilt = true;
   io = new IntersectionObserver(es => es.forEach(e => {
-    const d = e.target, s = +d.dataset.s;
-    if (e.isIntersecting) { d.style.backgroundImage = 'url("' + url(s, 's') + '")'; d.style.backgroundSize = '200% 100%'; d.style.backgroundPosition = d.dataset.side === 'L' ? 'left top' : 'right top'; }
-    else d.style.backgroundImage = '';
+    const d = e.target, s = +d.dataset.s, side = d.dataset.side;
+    if (e.isIntersecting) {
+      d.style.backgroundImage = 'url("' + url(s, 's') + '")';
+      d.style.backgroundSize = side === 'F' ? '100% 100%' : '200% 100%';
+      d.style.backgroundPosition = side === 'R' ? 'right top' : 'left top';
+    } else d.style.backgroundImage = '';
   }), { root: scroller, rootMargin: '160% 0px' });
   const frag = document.createDocumentFragment();
-  for (let k = 0; k < PAGES; k++) {
-    const d = document.createElement('button'), n = PAGE0 + k;
-    d.type = 'button'; d.className = 'pg'; d.dataset.s = Math.floor(k / 2); d.dataset.side = k % 2 === 0 ? 'L' : 'R'; d.dataset.n = n;
-    d.setAttribute('aria-label', 'Zoom into page ' + n);
+  for (let k = 0; k < ITEMS; k++) {                     // row 0 is the cover, the last row the back cover, the rest pages 4 to 53
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'pg'; d.dataset.k = k;
+    if (k === 0 || k === ITEMS - 1) {
+      d.dataset.s = k === 0 ? 0 : LAST; d.dataset.side = 'F';
+      d.setAttribute('aria-label', k === 0 ? 'Zoom into the cover' : 'Zoom into the back cover');
+    } else {
+      const n = PAGE0 + k - 1;
+      d.dataset.s = Math.floor((n - PAGE0) / 2) + 1; d.dataset.side = (n - PAGE0) % 2 === 0 ? 'L' : 'R'; d.dataset.n = n;
+      d.setAttribute('aria-label', 'Zoom into page ' + n);
+    }
     frag.appendChild(d);
   }
   scroller.appendChild(frag);
   scroller.querySelectorAll('.pg').forEach(d => io.observe(d));
   scroller.addEventListener('click', e => {
     const d = e.target.closest('.pg'); if (!d) return;
-    const b = d.getBoundingClientRect(), lx = (e.clientX - b.left) / b.width, ly = (e.clientY - b.top) / b.height;
-    openZoom(+d.dataset.s, d.dataset.side === 'L' ? lx / 2 : 0.5 + lx / 2, ly);
+    const b = d.getBoundingClientRect(), lx = (e.clientX - b.left) / b.width, ly = (e.clientY - b.top) / b.height, s = +d.dataset.s, side = d.dataset.side;
+    openZoom(s, side === 'F' ? (s === 0 ? 0.5 + lx / 2 : lx / 2) : (side === 'L' ? lx / 2 : 0.5 + lx / 2), ly);
   });
   scroller.addEventListener('scroll', () => { if (!scrollT) scrollT = requestAnimationFrame(trackScroll); }, { passive: true });
 }
@@ -364,15 +402,16 @@ function trackScroll() {
   let best = null, bd = 1e9;
   for (const d of kids) { const c = d.offsetTop + d.offsetHeight / 2, dist = Math.abs(c - mid); if (dist < bd) { bd = dist; best = d; } }
   if (!best) return;
-  const n = +best.dataset.n; cur = +best.dataset.s;
-  pnum.textContent = String(n);
-  where.textContent = labelFor(n);
-  prog.style.width = ((n - PAGE0) / (PAGES - 1) * 100) + '%';
+  const k = +best.dataset.k, n = +best.dataset.n; cur = +best.dataset.s;
+  pnum.textContent = k === 0 ? 'Cover' : (k === ITEMS - 1 ? 'Back' : String(n));
+  where.textContent = k === 0 ? 'Cover' : (k === ITEMS - 1 ? 'Back cover' : labelFor(n));
+  prog.style.width = (k / (ITEMS - 1) * 100) + '%';
 }
-function scrollToPage(page, instant) {
-  const k = Math.max(0, Math.min(PAGES - 1, page - PAGE0)), d = scroller.children[k];
-  if (d) scroller.scrollTo({ top: d.offsetTop - 6, behavior: instant || reduced ? 'auto' : 'smooth' });
-  cur = Math.floor(k / 2); trackScroll();
+function scrollToItem(k, instant) {
+  k = Math.max(0, Math.min(ITEMS - 1, k));
+  const d = scroller.children[k];
+  if (d) { scroller.scrollTo({ top: d.offsetTop - 6, behavior: instant || reduced ? 'auto' : 'smooth' }); cur = +d.dataset.s; }
+  trackScroll();
 }
 /* spreads on wide screens, the page list on narrow or upright ones; returns true when the mode or the size changed */
 function layout() {
@@ -390,22 +429,22 @@ function layout() {
 }
 new ResizeObserver(() => {
   if (!open || !layout()) return;
-  if (mode === 'pages') scrollToPage(leftPage(cur), true);
+  if (mode === 'pages') scrollToItem(itemOfSheet(cur), true);
   else if (!busy) { painted = false; go(cur, { instant: true, force: true }); }
 }).observe(stage);
 
 /* ---- opening and closing */
-const outside = () => [document.querySelector('.skip'), document.querySelector('.site-head'), document.getElementById('main'), document.querySelector('.site-foot')].filter(Boolean);
-function show(page) {
-  const first = !open, target = sheetOf(page);
+const outside = () => [document.querySelector('.skip'), document.querySelector('.hero'), document.getElementById('main'), document.querySelector('.site-foot')].filter(Boolean);
+function show(t) {
+  const first = !open, s = sheetOf(t);
   if (first) {
     open = true; Curl.start();
     reader.hidden = false; root.classList.add('reading');
     outside().forEach(el => { el.inert = true; });
   }
   layout();
-  if (mode === 'pages') scrollToPage(page, first);
-  else go(target, first || !painted ? { instant: true, force: true } : {});
+  if (mode === 'pages') scrollToItem(itemOf(t), first);
+  else go(s, first || !painted ? { instant: true, force: true } : {});
   if (first) closeBtn.focus({ preventScroll: true });
 }
 function hide() {
@@ -416,10 +455,10 @@ function hide() {
   const o = opener; opener = null;
   if (o && document.contains(o)) o.focus({ preventScroll: true });
 }
-function requestOpen(page, el) {
+function requestOpen(t, el) {
   opener = el || null;
-  const h = '#p' + page;
-  if (location.hash === h) { show(page); return; }
+  const h = t === 'cover' ? '#cover' : '#p' + t;
+  if (location.hash === h) { show(t); return; }
   fromPage = true;
   location.hash = h;                                    // the hashchange opens it; Back closes it again
 }
@@ -430,6 +469,7 @@ function closeReader() {
   history.replaceState(null, '', location.pathname + location.search);
 }
 function route() {
+  if (location.hash === '#cover') { show('cover'); return; }
   const m = /^#p(\d{1,3})$/.exec(location.hash), n = m ? +m[1] : 0;
   if (m && n >= PAGE0 && n < PAGE0 + PAGES) { show(n); return; }
   if (open) { fromPage = false; hide(); }
@@ -439,11 +479,11 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-page]');
   if (!b || reader.contains(b)) return;
   e.preventDefault();
-  requestOpen(+b.dataset.page, b);
+  requestOpen(target(b.dataset.page), b);
 });
 document.addEventListener('pointerover', e => {             // fetch a project's first spread as soon as the pointer is on its button
   const b = e.target.closest && e.target.closest('[data-page]');
-  if (b && !reader.contains(b)) img(sheetOf(+b.dataset.page)).catch(() => {});
+  if (b && !reader.contains(b)) img(sheetOf(target(b.dataset.page))).catch(() => {});
 }, { passive: true });
 closeBtn.addEventListener('click', closeReader);
 prevBtn.addEventListener('click', () => go(aim() - 1));
@@ -486,15 +526,15 @@ rest.addEventListener('click', e => {
     }
     const p = across(e);
     g.t = g.fwd ? clamp01((g.p0 - p) / (g.p0 + 1.02)) : 1 - clamp01((p - g.p0) / (1.02 - g.p0));
-    Curl.render(g.t);
+    curlFrame(g.lo, g.hi, g.t);
   });
   async function drop(cancel) {
     const m = g; g = null;
     if (!m || !m.on) return;
     swiped = performance.now();
     const commit = !cancel && (m.fwd ? m.t > 0.2 : m.t < 0.8), end = commit === m.fwd ? 1 : 0;
-    await curlRun(m.t, end, 240 + 620 * Math.abs(end - m.t), true);
-    if (commit) { cur = m.to; paintRest(m.fwd ? m.B : m.A); }
+    await curlRun(m.lo, m.hi, m.t, end, 240 + 620 * Math.abs(end - m.t), true);
+    if (commit) { cur = m.to; paintRest(m.fwd ? m.B : m.A, m.to); }
     curlEnd(); swiped = performance.now();
     busy = false; heading = null; foot.classList.remove('loading'); settle();
     if (pending !== null) { const q = pending; pending = null; if (q !== cur) go(q, { fast: true }); }
@@ -503,15 +543,17 @@ rest.addEventListener('click', e => {
   window.addEventListener('pointercancel', e => { if (g && e.pointerId === g.id) drop(true); });
 })();
 
-/* ---- zoom: the spread at reading size, panned by scrolling or dragging. fx, fy are fractions of the whole spread. */
+/* ---- zoom: the spread at reading size, panned by scrolling or dragging. fx, fy are fractions of the whole sheet; a
+   cover is one page, so it is shown at half the width. */
 const zoom = $('#zoom'), zimg = $('#zoomImg');
 let zToken = 0, dragged = false, zFrom = null;
 function openZoom(i, fx, fy) {
-  const vw = window.innerWidth, vh = window.innerHeight, token = ++zToken;
-  let zw = mode === 'pages' ? vw * 5.2 : Math.max(sheetW * 2.3, vw * 1.5);
-  zw = Math.round(Math.min(zw, 5600 * 1.1));
-  const zh = zw / RATIO;
-  zimg.style.setProperty('--zw', zw + 'px'); zimg.style.aspectRatio = String(RATIO);
+  const single = isSingle(i), vw = window.innerWidth, vh = window.innerHeight, token = ++zToken;
+  let zw = mode === 'pages' ? vw * (single ? 2.6 : 5.2) : Math.max(sheetW * 2.3, vw * 1.5) * (single ? 0.5 : 1);
+  zw = Math.round(Math.min(zw, (single ? 2800 : 5600) * 1.1));
+  const ar = single ? RATIO / 2 : RATIO, zh = zw / ar;
+  if (single) fx = i === 0 ? (fx - 0.5) * 2 : fx * 2;
+  zimg.style.setProperty('--zw', zw + 'px'); zimg.style.aspectRatio = String(ar);
   zimg.src = url(i, 's');
   zFrom = document.activeElement;
   zoom.hidden = false;

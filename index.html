@@ -21,25 +21,38 @@
      themselves are in images/pages and open as a book (book.js) from the buttons with data-page="N". -->
 <a class="skip" href="#main">Skip to the projects</a>
 
-<header class="site-head wrap">
-  <div>
-    <p class="lab">Kledina Sallaku</p>
+<!-- The opening screen: the flock in its cube from the main portfolio's cover (cube.js), with the title and the
+     introduction. Bounds switches the flock between the cube and a ball. -->
+<header class="hero" id="top">
+  <canvas class="flock" id="flock" aria-hidden="true"></canvas>
+  <div class="hero-in wrap">
+    <div class="hero-top">
+      <p class="lab">Kledina Sallaku</p>
+      <nav class="links" aria-label="Links">
+        <a class="pill" href="#portfolio-pages">Portfolio pages <span aria-hidden="true">&#8595;</span></a>
+        <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio <span aria-hidden="true">&#8599;</span></a>
+        <a class="pill" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
+        <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </div>
     <h1>AI &amp; Computational Projects</h1>
+    <div class="cube-slot" id="cubeSlot"></div>
+    <div class="hero-intro">
+      <p>I&rsquo;m an architect and computational designer. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, where I studied as a Chevening Scholar and my thesis won the Alistair Turner Prize.</p>
+      <p>I build working prototypes, from machine-learning models to optimisation tools and AI-driven workflows, and turn complex problems into tools people can test and use.</p>
+      <div class="acts">
+        <a class="cap frost" id="toProjects" href="#main">See the projects</a>
+        <button type="button" class="cap frost" data-page="cover">Open the portfolio pages</button>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <p class="hud" id="hud" aria-hidden="true"><span id="hudA">&nbsp;</span><span id="hudB">&nbsp;</span></p>
+      <button type="button" class="lab bounds" id="bounds">Bounds: cube</button>
+    </div>
   </div>
-  <nav class="links" aria-label="Links">
-    <a class="pill" href="#portfolio-pages">Portfolio pages <span aria-hidden="true">&#8595;</span></a>
-    <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Main portfolio <span aria-hidden="true">&#8599;</span></a>
-    <a class="pill" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
-    <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
-  </nav>
 </header>
 
-<main id="main" class="wrap">
-
-  <section class="intro" aria-label="About me">
-    <p>I&rsquo;m an architect and computational designer. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, where I studied as a Chevening Scholar and my thesis won the Alistair Turner Prize.</p>
-    <p>I build working prototypes, from machine-learning models to optimisation tools and AI-driven workflows, and turn complex problems into tools people can test and use.</p>
-  </section>
+<main id="main" class="wrap" tabindex="-1">
 
   <!-- 01 ---------------------------------------------------------------------------------------------------------- -->
   <article class="project" id="home-energy" aria-labelledby="p1-title">
@@ -91,9 +104,9 @@
       </dl>
       <div class="side">
         <figure class="shot">
-          <img src="images/surrogate-applicability-domain.webp" width="1070" height="876" loading="lazy" decoding="async"
-               alt="Scatter plot of the training homes. Green regions mark the model's applicability domain; red diamonds mark unrealistic test homes.">
-          <figcaption>Where the model can be trusted. Green: homes whose inputs resemble the training data and whose predictions stay within the range it has seen. Dots: training homes. Red diamonds: unrealistic test homes.</figcaption>
+          <img src="images/surrogate-methodology-framework.webp" width="1258" height="1293" loading="lazy" decoding="async"
+               alt="Flow diagram of the research: data on 656 realistic homes, four models of increasing complexity, experiments that vary the test and training data, sensitivity analysis, and a prediction tool for DER with validity checks.">
+          <figcaption>The research method. Data on 656 homes train four models, from simple to a neural network. The tests grow harder step by step, the inputs are ranked by their effect, and the result is a DER prediction tool with validity checks.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="6">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -156,10 +169,10 @@
         </dd>
       </dl>
       <div class="side">
-        <figure class="shot dark">
-          <img src="images/soma-projection-mapped-towers.webp" width="1600" height="1188" loading="lazy" decoding="async"
-               alt="Three 3D-printed tower models on a dark table, with coloured light projected onto them.">
-          <figcaption>The three 3D-printed towers at the Bartlett Autumn Show 2026, with phases of the process projected onto them.</figcaption>
+        <figure class="shot">
+          <img src="images/emergence-project-workflow.webp" width="1600" height="570" loading="lazy" decoding="async"
+               alt="Workflow diagram: a solar envelope, then stigmergy, neural network, decoder, A* algorithm and genetic algorithm in a repeating loop with new genomes fed back, then result selection and post-processing. Above each step, the tower at that stage.">
+          <figcaption>The workflow. A solar envelope sets the volume the tower may fill. Stigmergy, the neural network, the decoder, A* and the genetic algorithm then run in a loop, feeding each new genome back in. Finally one result is selected and refined.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="20">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -294,9 +307,9 @@
       </dl>
       <div class="side">
         <figure class="shot">
-          <img src="images/voxel-towers-across-generations.webp" width="1600" height="1040" loading="lazy" decoding="async"
-               alt="An isometric grid of about a hundred small grey towers made of cubes, arranged by generation and by rank.">
-          <figcaption>The best ten towers at ten generations, out of 5,000 evaluated. The forms grow more diverse as the three objectives pull in different directions.</figcaption>
+          <img src="images/voxel-project-workflow.webp" width="1600" height="815" loading="lazy" decoding="async"
+               alt="Workflow diagram: neural network, building, constraint, fitness evaluation, genetic algorithm and output, with a loop back to the network. Above each step, a small voxel tower at that stage.">
+          <figcaption>The workflow. The neural network grows a population of towers, 10&nbsp;&times;&nbsp;10&nbsp;&times;&nbsp;20 voxels each, and floating voxels are removed. Each tower is scored on its share of filled voxels, its solar radiation and its daylight. The genetic algorithm then breeds new network weights and the loop repeats. The output is the best tower and its fitness history.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="14">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -341,9 +354,9 @@
       </dl>
       <div class="side">
         <figure class="shot">
-          <img src="images/sun-apertures-openings.webp" width="1600" height="680" loading="lazy" decoding="async"
-               alt="Three plans of the canopy at 10:00, 13:00 and 19:00, marked 20%, 14% and 44% open, beside a view from under the canopy with spots of sunlight on the ground.">
-          <figcaption>The openings in plan at 10:00, 13:00 and 19:00: tightest at midday, widest in the evening. Right: under the canopy at 13:00, each pyramid a light well.</figcaption>
+          <img src="images/sun-apertures-canopy.webp" width="1600" height="1070" loading="lazy" decoding="async"
+               alt="A white, wave-shaped canopy covered in small pyramids, each with a triangular opening.">
+          <figcaption>The canopy: a ridge of triangular panels, each raised like a small pyramid around an opening that closes as the sun strikes it more directly.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="36">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -439,9 +452,9 @@
       </dl>
       <div class="side">
         <figure class="shot">
-          <img src="images/urban-six-scenarios.webp" width="1600" height="753" loading="lazy" decoding="async"
-               alt="Six axonometric neighbourhood layouts with pink buildings and green open spaces, each beside a small plan. The central-park layout is outlined.">
-          <figcaption>The six public-space scenarios on the same plot. The central park, outlined, became the proposal.</figcaption>
+          <img src="images/urban-methodology-framework.webp" width="1600" height="1118" loading="lazy" decoding="async"
+               alt="Diagram of the research method in three phases. Phase A, data collection: study sites, context model, building patterns and statistics. Phase B, parametric urban model: site analysis, model generation and six scenarios. Phase C, evaluation: selecting the best-performing scenario.">
+          <figcaption>The research method in three phases. Three existing sites are mapped and measured. A parametric model turns those numbers into six public-space scenarios. Each scenario is then scored on open space, density and visibility, and the best one is chosen.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="46">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -455,13 +468,13 @@
   <section class="book" id="portfolio-pages" aria-labelledby="book-title">
     <div class="book-head">
       <h2 id="book-title">The portfolio pages</h2>
-      <p class="summary">The computational chapter of my portfolio, pages 4 to 53, exactly as printed. Turn the pages, and zoom in on any of them to read it.</p>
+      <p class="summary">The computational chapter of my portfolio, pages 4 to 53, between its front and back covers, exactly as printed. Turn the pages, and zoom in on any of them to read it.</p>
     </div>
     <div class="book-body">
-      <button type="button" class="cover" data-page="4">
-        <img src="images/pages/s04.webp" width="2800" height="991" loading="lazy" decoding="async"
-             alt="The opening spread of the computational chapter: projection-mapped tower models on the left, the list of seven projects on the right.">
-        <span class="pill">Open the book</span>
+      <button type="button" class="cover" data-page="cover">
+        <img src="images/pages/s01.webp" width="1400" height="991" loading="lazy" decoding="async"
+             alt="The front cover of my portfolio: a line drawing of a folded surface, with my name, Architecture Portfolio, and Selected works 2019 to 2026.">
+        <span class="pill frost">Open the book</span>
       </button>
       <ol class="toc" aria-label="Projects in the book">
         <li><button type="button" data-page="6"><span>Surrogate Models of Residential Energy Use</span><b>6</b></button></li>
@@ -548,6 +561,7 @@
 </div>
 
 <script src="book.js" defer></script>
+<script src="cube.js" defer></script>
 <!-- Visit counter (GoatCounter): no cookies; the dashboard is at https://kledinasallaku.goatcounter.com -->
 <script data-goatcounter="https://kledinasallaku.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

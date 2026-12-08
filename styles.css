@@ -56,6 +56,7 @@ a {
 }
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 :focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }               /* focused only to move the reader to the projects */
 
 .wrap {
   width: 100%;
@@ -80,22 +81,92 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   color: var(--label);
 }
 
-/* ---------------------------------------------------------------- header */
-.site-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px 32px;
-  padding-top: clamp(28px, 6vw, 64px);
-  padding-bottom: clamp(22px, 3.4vw, 36px);
+/* ---------------------------------------------------------------- the opening screen: the flock in its cube
+   The same simulation as the cover of the main portfolio (cube.js): thin purple arrows flocking inside a slowly turning
+   cube, with the Bounds switch for the ball. On wide screens the cube stands to the right of the title and the
+   introduction; on narrow ones it sits between them. The canvas lies under the whole block, so a frame pointed at can
+   gather a small swarm, as on the main site. */
+.hero { position: relative; overflow: hidden; }
+.flock { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.hero-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "top" "title" "cube" "intro" "foot";
+  padding-top: clamp(20px, 3.4vw, 34px);
+  padding-bottom: clamp(16px, 2.6vw, 28px);
 }
+.hero-top { grid-area: top; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 28px; }
 h1 {
-  margin: .22em 0 0;
+  grid-area: title;
+  margin: clamp(30px, 6vw, 56px) 0 0;
   font: 300 clamp(46px, 8.4vw, 88px)/.95 var(--display);
   letter-spacing: .01em;
   color: var(--ink);
 }
+.cube-slot { grid-area: cube; height: clamp(280px, 86vw, 460px); }    /* where the cube stands; cube.js reads its box */
+.hero-intro { grid-area: intro; }
+.hero-intro p {
+  max-width: 34em;
+  font: 300 clamp(19px, 2.3vw, 24px)/1.5 var(--text);
+  color: var(--ink);
+}
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px, 3vw, 34px); }
+/* the main site's frame, in frosted glass: a hairline purple rectangle whose inside blurs what passes behind it */
+.frost,
+.cover .pill.frost {
+  border: .5px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .4));
+  -webkit-backdrop-filter: blur(9px) saturate(1.7);
+  backdrop-filter: blur(9px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 12px 28px -20px rgba(58, 36, 124, .3);
+}
+.cap {
+  display: inline-block;
+  padding: .5em 1.4em .56em;
+  font: 300 clamp(20px, 2.2vw, 25px)/1.1 var(--display);
+  letter-spacing: .024em;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background .3s ease, border-color .25s, color .25s, transform .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+.cap:hover { color: var(--accent); border-color: var(--accent); }
+.cap:active { transform: scale(.985); }
+.hero-foot { grid-area: foot; display: flex; flex-direction: column; align-items: flex-end; margin-top: clamp(16px, 2.6vw, 26px); }
+.hud {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font: 400 10.5px/1.2 var(--text);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+  text-align: right;
+}
+.bounds { padding: 8px 0 2px; font-size: 10.5px; transition: color .25s; }
+.bounds:hover { color: var(--ink); }
+@media (min-width: 880px) {
+  .hero-in {
+    min-height: min(100vh, 980px);
+    min-height: min(100svh, 980px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(20px, 1fr) auto auto minmax(20px, 1fr) auto;
+    grid-template-areas: "top top" ". cube" "title cube" "intro cube" ". cube" "foot foot";
+    column-gap: clamp(24px, 4vw, 56px);
+  }
+  h1 { margin-top: 0; }
+  .hero-intro { margin-top: clamp(22px, 2.6vw, 34px); }
+  .hero-intro p { max-width: 30em; }
+  .cube-slot { height: auto; min-height: 440px; margin-right: calc(-1 * max(16px, (100vw - 1120px) / 2 + 16px)); }   /* reaches the screen's edge */
+}
+@media (max-width: 720px) { .hud { display: none; } }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
   display: inline-flex;
@@ -113,16 +184,6 @@ h1 {
 }
 .pill:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ---------------------------------------------------------------- intro */
-.intro {
-  padding-block: clamp(26px, 4.6vw, 52px) clamp(34px, 5vw, 60px);
-  border-top: 1px solid var(--hair);
-}
-.intro p {
-  max-width: 40em;
-  font: 300 clamp(19px, 2.3vw, 24px)/1.5 var(--text);
-  color: var(--ink);
-}
 
 /* ---------------------------------------------------------------- projects */
 .project {
@@ -310,7 +371,7 @@ mark.fill {
     align-items: center;
   }
 }
-.cover { position: relative; display: block; width: 100%; }
+.cover { position: relative; display: block; width: 100%; max-width: 600px; justify-self: center; }   /* the closed book: its front cover */
 .cover img {
   width: 100%;
   background: var(--paper);
@@ -318,7 +379,7 @@ mark.fill {
   transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
 }
 .cover:hover img { transform: translateY(-3px); }
-.cover .pill { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); box-shadow: 0 10px 24px -14px rgba(58, 36, 124, .45); }
+.cover .pill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .cover:hover .pill { border-color: var(--accent); color: var(--accent); }
 .toc { margin: 0; padding: 0; list-style: none; }
 .toc button {
@@ -365,14 +426,27 @@ mark.fill {
 .rclose { flex: none; padding: 10px 16px; color: var(--ink); transition: color .2s, border-color .2s; }
 .rclose:hover { color: var(--accent); border-color: var(--accent); }
 .stage { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; }
-.sheet { position: relative; width: var(--sw, 10px); height: var(--sh, 10px); }
+/* a closed book (cover or back cover) is one page: the sheet slides by a quarter to centre it and the paper narrows */
+.sheet {
+  position: relative;
+  width: var(--sw, 10px);
+  height: var(--sh, 10px);
+  transform: translateX(var(--shift, 0%));
+  transition: transform var(--turn, 820ms) cubic-bezier(.42, .08, .2, 1);
+}
 .paper {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: var(--pl, 0%);
+  right: var(--pr, 0%);
   background: var(--paper);
   box-shadow: 0 0 0 1px var(--hair), 0 26px 60px -34px rgba(17, 17, 17, .34);
+  transition: left var(--turn, 820ms) cubic-bezier(.42, .08, .2, 1), right var(--turn, 820ms) cubic-bezier(.42, .08, .2, 1);
 }
 .rest { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
+.rest.is-r { left: 50%; width: 50%; }
+.rest.is-l { width: 50%; }
 .curl { position: absolute; z-index: 2; display: block; pointer-events: none; transition: opacity .18s ease; }   /* the turning page; larger than the sheet, as the page lifts off it */
 .flip { position: absolute; inset: 0; perspective: 2800px; perspective-origin: 50% 50%; pointer-events: none; }
 .h { position: absolute; top: 0; height: 100%; overflow: hidden; }
