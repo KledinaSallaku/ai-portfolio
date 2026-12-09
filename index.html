@@ -13,49 +13,87 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@300;400;500&amp;family=Saira+Semi+Condensed:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=20261209f">
+<link rel="stylesheet" href="styles.css?v=20261209j">
 </head>
 <body>
 <!-- Every detail still to complete is marked "[FILL IN: ...]" (amber on the page). Search this file for FILL IN.
      The project texts come from the selected pages, extracted from the main portfolio. Those pages
      themselves are in images/pages and open as a book (book.js) from the buttons with data-page="N". -->
-<a class="skip" href="#main">Skip to the projects</a>
+<a class="skip" href="#projects">Skip to the projects</a>
 
-<!-- The opening screen: the flock in its cube from the main portfolio's cover (cube.js), with the title written in
-     the middle of the flock and the introduction beside it. Bounds switches the flock between the cube and a ball. -->
+<!-- The opening screen, as on the main portfolio: the flock in its cube (cube.js), with the menu in the middle of it.
+     Get in touch opens a card in its own frame (menu.js). Bounds switches the flock between the cube and a ball. -->
 <header class="hero" id="top">
   <canvas class="flock" id="flock" aria-hidden="true"></canvas>
-  <div class="hero-in wrap">
-    <div class="hero-top">
+  <div class="hero-in">
+    <div class="hero-row">
       <p class="lab">Kledina Sallaku</p>
-      <nav class="links" aria-label="Links">
-        <a class="pill" href="#selected-pages">Selected pages <span aria-hidden="true">&#8595;</span></a>
-        <a class="pill" href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Full architectural &amp; computational portfolio <span aria-hidden="true">&#8599;</span></a>
-        <a class="pill" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">&#8599;</span></a>
-        <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
-      </nav>
+      <h1 class="lab hero-title">Computational Design &amp; Applied AI</h1>
     </div>
     <div class="cube-slot" id="cubeSlot">
-      <h1 class="flock-title"><span>Computational Design</span> <span>&amp; Applied AI</span></h1>
+      <nav class="menu" aria-label="Menu">
+        <div class="cap frost"><a class="act" href="#about">Computational design &amp; applied AI</a></div>
+        <div class="cap frost"><a class="act" href="https://kledinasallaku.github.io/#book" target="_blank" rel="noopener">View portfolio</a></div>
+        <div class="cap frost">
+          <button type="button" class="act" aria-expanded="false" aria-controls="contact">Get in touch</button>
+          <div class="reveal" id="contact"><div>
+            <p><span class="sel" id="mail">kledinasallaku@outlook.com</span><button type="button" class="lab" id="copyMail">Copy</button></p>
+            <p><span class="lab">UK</span><span class="sel">+44 7546 077640</span></p>
+            <p><span class="lab">AL</span><span class="sel">+355 692471466</span></p>
+            <p><a href="https://www.linkedin.com/in/kledina-s-96063718b" target="_blank" rel="noopener">LinkedIn &nearr;</a><a href="https://github.com/KledinaSallaku" target="_blank" rel="noopener">GitHub &nearr;</a></p>
+          </div></div>
+        </div>
+        <div class="cap frost"><a class="act" href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" download="Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+      </nav>
     </div>
-    <div class="hero-intro">
-      <p class="lead">I&rsquo;m an architect and computational designer.</p>
-      <p>After a five-year degree in architecture in Tirana and two years in practice on high-rise housing, mixed-use and urban planning projects, I studied in London as a Chevening Scholar. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, and my thesis won the Alistair Turner Prize.</p>
-      <p>I don&rsquo;t ask machines to imitate architects. I use them to search where intuition can&rsquo;t reach, and I turn that search into tools people can test and use: a tool that predicts a home&rsquo;s energy use and warns when a design lies outside its data, neural networks that design towers floor by floor and are evolved by genetic algorithms, and a tool that turns a hand sketch into a 3D model.</p>
-      <p>I also connect architectural software, such as Revit and 3ds Max, to large language models (LLMs), the AI behind chat assistants. Through the Model Context Protocol (MCP), an open standard for linking AI to other programs, an assistant can read and edit a model from a plain-English request.</p>
-      <div class="acts">
-        <a class="cap frost" id="toProjects" href="#main">See the projects</a>
-        <button type="button" class="cap frost" data-page="cover">Open the selected pages</button>
+    <div class="hero-row end">
+      <span></span>
+      <div class="hero-foot">
+        <p class="hud" id="hud" aria-hidden="true"><span id="hudA">&nbsp;</span><span id="hudB">&nbsp;</span></p>
+        <button type="button" class="lab bounds" id="bounds">Bounds: cube</button>
       </div>
-    </div>
-    <div class="hero-foot">
-      <p class="hud" id="hud" aria-hidden="true"><span id="hudA">&nbsp;</span><span id="hudB">&nbsp;</span></p>
-      <button type="button" class="lab bounds" id="bounds">Bounds: cube</button>
     </div>
   </div>
 </header>
+<div class="toast frost" id="toast" role="status"></div>
 
 <main id="main" class="wrap" tabindex="-1">
+
+  <!-- about me --------------------------------------------------------------------------------------------------------- -->
+  <section class="about" id="about" aria-labelledby="about-title" tabindex="-1">
+    <h2 class="lab sec-lab" id="about-title">About me</h2>
+    <div class="about-body">
+      <div class="about-text">
+        <p class="lead">I&rsquo;m an architect and computational designer.</p>
+        <p>After a five-year degree in architecture in Tirana and two years in practice on high-rise housing, mixed-use and urban planning projects, I studied in London as a Chevening Scholar. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, and my thesis won the Alistair Turner Prize.</p>
+        <p>I don&rsquo;t ask machines to imitate architects. I use them to search where intuition can&rsquo;t reach, and I turn that search into tools people can test and use: a tool that predicts a home&rsquo;s energy use and warns when a design lies outside its data, neural networks that design towers floor by floor and are evolved by genetic algorithms, and a tool that turns a hand sketch into a 3D model.</p>
+        <p>I also connect architectural software, such as Revit and 3ds Max, to large language models (LLMs), the AI behind chat assistants. Through the Model Context Protocol (MCP), an open standard for linking AI to other programs, an assistant can read and edit a model from a plain-English request.</p>
+      </div>
+      <div class="about-side">
+        <h3 class="lab" id="skills-title">Skills and tools</h3>
+        <ul class="skill-list" aria-labelledby="skills-title">
+          <li>Python</li>
+          <li>C#</li>
+          <li>MATLAB</li>
+          <li>Neural networks</li>
+          <li>Surrogate modelling</li>
+          <li>Multi-objective optimisation (NSGA-II)</li>
+          <li>Genetic algorithms</li>
+          <li>Cellular automata and agent-based systems</li>
+          <li>Sensitivity analysis</li>
+          <li>Environmental simulation</li>
+          <li>Parametric modelling</li>
+          <li>Rhino / Grasshopper</li>
+          <li>GIS mapping (QGIS)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- the projects ----------------------------------------------------------------------------------------------------- -->
+  <div class="sec-head" id="projects" tabindex="-1">
+    <h2 class="lab sec-lab">Computational design &amp; applied AI projects</h2>
+  </div>
 
   <!-- 01 ---------------------------------------------------------------------------------------------------------- -->
   <article class="project" id="home-energy" aria-labelledby="p1-title">
@@ -555,26 +593,6 @@
     </div>
   </section>
 
-  <!-- skills -------------------------------------------------------------------------------------------------------- -->
-  <section class="skills" aria-labelledby="skills-title">
-    <h2 id="skills-title">Skills and tools</h2>
-    <ul class="skill-list">
-      <li>Python</li>
-      <li>C#</li>
-      <li>MATLAB</li>
-      <li>Neural networks</li>
-      <li>Surrogate modelling</li>
-      <li>Multi-objective optimisation (NSGA-II)</li>
-      <li>Genetic algorithms</li>
-      <li>Cellular automata and agent-based systems</li>
-      <li>Sensitivity analysis</li>
-      <li>Environmental simulation</li>
-      <li>Parametric modelling</li>
-      <li>Rhino / Grasshopper</li>
-      <li>GIS mapping (QGIS)</li>
-    </ul>
-  </section>
-
 </main>
 
 <footer class="site-foot wrap">
@@ -584,7 +602,7 @@
     <li><a href="https://www.linkedin.com/in/kledina-s-96063718b" target="_blank" rel="noopener">LinkedIn</a></li>
     <li><a href="https://github.com/KledinaSallaku" target="_blank" rel="noopener">GitHub</a></li>
     <li><a href="https://kledinasallaku.github.io/resume/Kledina-Sallaku-Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
-    <li><a href="https://kledinasallaku.github.io/" target="_blank" rel="noopener">Full architectural &amp; computational portfolio</a></li>
+    <li><a href="https://kledinasallaku.github.io/#book" target="_blank" rel="noopener">Full architectural &amp; computational portfolio</a></li>
   </ul>
   <p class="note">Visits to this page are counted with GoatCounter, without cookies.</p>
 </footer>
@@ -629,7 +647,8 @@
 
 <script src="book.js?v=20261209b" defer></script>
 <script src="cover.js?v=20261209e" defer></script>
-<script src="cube.js" defer></script>
+<script src="cube.js?v=20261209c" defer></script>
+<script src="menu.js?v=20261209" defer></script>
 <script src="media.js?v=20261209" defer></script>
 <!-- Visit counter (GoatCounter): no cookies; the dashboard is at https://kledinasallaku.goatcounter.com -->
 <script data-goatcounter="https://kledinasallaku.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

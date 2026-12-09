@@ -5,8 +5,9 @@
    Cube (first): the boids fly free and the bounds wrap around, as in the script. Ball (the Bounds switch): each boid's
    attraction point travels on its own great circle, in seven streams, so the flock keeps the shape of a ball. The
    cursor over the cube is one more attraction point, a click on it pushes the arrows out, and a frame pointed at
-   gathers a small swarm that circles inside it. The cube stands where the empty #cubeSlot is; the canvas lies under the
-   whole opening screen. It runs only while that screen is in view and the book is closed. */
+   gathers a small swarm that circles inside it. The cube stands at the centre of #cubeSlot, behind the menu, and is sized
+   from the screen as on the main site; the canvas lies under the whole opening screen. It runs only while that screen
+   is in view and the book is closed. */
 (function () {
 'use strict';
 const $ = s => document.querySelector(s);
@@ -83,7 +84,7 @@ function resize() {
   const c = cv.getBoundingClientRect(), s = slot.getBoundingClientRect();
   SW = Math.max(1, s.width); SH = Math.max(1, s.height);
   CX = s.left - c.left + SW / 2; CY = s.top - c.top + SH / 2;
-  R = Math.max(80, Math.min(400, Math.min(SW, SH) * 0.4));
+  R = Math.max(80, Math.min(400, Math.max(Math.min(W, H) * 0.4, Math.min(W * 0.44, H * 0.34))));   // a phone: a larger cube, round the five frames
   B = R * 1.35; gn = Math.ceil(2 * B / K.neigh) + 1; head = new Int32Array(gn * gn * gn);
   const want = Math.max(520, Math.min(MAX, Math.round(4.19 * R * R * R / 52000)));
   for (let i = N; i < want; i++) seed(i);
@@ -291,21 +292,24 @@ hero.addEventListener('pointerdown', e => {
   if (overCube(p[0], p[1])) burst(p[0], p[1], 0.6);
 });
 caps.forEach((cap, k) => {
+  const act = cap.querySelector('.act') || cap;      // the frame's own link or button (not the links in the contact card)
   cap.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(k); });
   cap.addEventListener('pointerleave', () => release(0.5));
-  cap.addEventListener('pointerdown', () => hold(k));
-  cap.addEventListener('focus', () => { if (cap.matches(':focus-visible')) hold(k); });
-  cap.addEventListener('blur', () => release(0.5));
-  cap.addEventListener('click', () => { readLenses(); const L = lenses[k]; if (L) burst(L.cx, L.cy); });
+  act.addEventListener('pointerdown', () => hold(k));
+  act.addEventListener('focus', () => { if (act.matches(':focus-visible')) hold(k); });
+  act.addEventListener('blur', () => release(0.5));
+  act.addEventListener('click', () => { readLenses(); const L = lenses[k]; if (L) burst(L.cx, L.cy); });
 });
-/* See the projects: the push plays for a moment, then the page glides down to them */
-const toProjects = $('#toProjects'), main = $('#main');
-if (toProjects && main) toProjects.addEventListener('click', e => {
-  e.preventDefault();
-  setTimeout(() => {
-    main.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    main.focus({ preventScroll: true });
-  }, reduced ? 0 : 280);
+/* the menu's links within the page (About me, the projects): the push plays for a moment, then the page glides there */
+hero.querySelectorAll('a.act[href^="#"]').forEach(link => {
+  const to = document.getElementById(link.getAttribute('href').slice(1));
+  if (to) link.addEventListener('click', e => {
+    e.preventDefault();
+    setTimeout(() => {
+      to.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      to.focus({ preventScroll: true });
+    }, reduced ? 0 : 280);
+  });
 });
 function syncBounds() {
   if (!boundsBtn) return;
