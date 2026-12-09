@@ -4,7 +4,9 @@
       different slants. Where they meet the lines lift most, where they cancel the drawing lies still.
    2. Ripples: the pointer drops a ripple where it moves, and the ripples spread by the wave equation. Every point of the
       water is pulled towards the average of its neighbours, so a ring runs outwards, crosses the swell and dies away.
-   The two title lines stay still. Nothing moves when the reader asks for reduced motion or when WebGL is missing: the
+   The two title lines stay still. The cover is a still picture until the mouse is over it: the motion then fades in
+   over 0.6 s, and when the mouse leaves it settles back to the still cover in 0.8 s and stops (on touch screens, which
+   have no hover, it stays still). Nothing moves when the reader asks for reduced motion or when WebGL is missing: the
    cover image is then shown as it is. It only runs while the cover is on screen and the book is closed. */
 (() => {
 'use strict';
@@ -50,13 +52,13 @@ function drop(fx, fy, s) {                       // a ripple at a point of the c
 /* drawing: the cover, sampled where the swell and the ripples carry it */
 const VS = 'attribute vec2 p; varying vec2 q; void main(){ q = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }';
 const FS = `precision mediump float;
-uniform sampler2D pic, fld; uniform float t; varying vec2 q;
+uniform sampler2D pic, fld; uniform float t, a; varying vec2 q;
 const float TAU = 6.2831853;
 void main(){
   float keep = smoothstep(.075, .13, q.y) * (1. - smoothstep(.86, .915, q.y));     // the title lines stay still
   float swell = .6 * sin(TAU * (q.x * 1.3 - t / 5.0) + q.y * 2.6) + .4 * sin(TAU * (q.x * 2.1 - t / 3.3) - q.y * 3.4);
   float ripple = (texture2D(fld, q).r - .5) * 2.;
-  float d = (swell * .0105 + ripple * .016) * keep;                                 // shares of the cover's height
+  float d = (swell * .0105 + ripple * .016) * keep * a;                             // shares of the cover's height
   gl_FragColor = vec4(texture2D(pic, vec2(q.x, q.y - d)).rgb, 1.);
 }`;
 function shader(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
@@ -75,7 +77,7 @@ function texture(unit) {
 }
 const picTex = texture(0), fldTex = texture(1);
 gl.uniform1i(gl.getUniformLocation(prog, 'pic'), 0); gl.uniform1i(gl.getUniformLocation(prog, 'fld'), 1);
-const tLoc = gl.getUniformLocation(prog, 't');
+const tLoc = gl.getUniformLocation(prog, 't'), aLoc = gl.getUniformLocation(prog, 'a');
 gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
 
 /* the picture is drawn at the canvas's own size first, so the browser shrinks its fine lines smoothly (no shimmer) */
@@ -92,38 +94,51 @@ function fit() {
   gl.viewport(0, 0, w, h);
 }
 let sent = false;                                 // the grid on the card is flat and up to date
-function draw(sec) {
+function draw(sec, a) {
   if (!(calm && sent)) {
     for (let i = 0; i < bytes.length; i++) bytes[i] = Math.max(0, Math.min(255, 128 + u[i] * 127));
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fldTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GX, GY, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
     sent = calm;
   }
-  gl.uniform1f(tLoc, sec);
+  gl.uniform1f(tLoc, sec); gl.uniform1f(aLoc, a);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 
-/* running, only while it can be seen */
-let raf = 0, seen = false, last = null, prev = 0, acc = 0, clock = 0;
+/* running, only while the mouse is over the cover (and for the moment it takes to settle after it leaves) */
+let raf = 0, seen = false, hover = false, amp = 0, last = null, prev = 0, acc = 0, clock = 0;
+const eased = () => amp * amp * (3 - 2 * amp);      // how much of the motion shows, 0 (still) to 1
+function settle() {                               // back to the still cover: no motion, no ripples left
+  hover = false; amp = 0; last = null; prev = 0;
+  if (!calm) { u.fill(0); v.fill(0); calm = true; sent = false; }
+}
 function frame(ts) {
   raf = 0;
-  if (!seen || document.hidden || document.documentElement.classList.contains('reading')) { prev = 0; return; }
-  const dt = prev ? Math.min(0.05, (ts - prev) / 1000) : 0; prev = ts; clock += dt;
+  if (document.documentElement.classList.contains('reading') || document.hidden) { settle(); draw(clock, 0); return; }
+  if (!seen) { prev = 0; return; }
+  const dt = prev ? Math.min(0.05, (ts - prev) / 1000) : 0; prev = ts;
+  amp = hover ? Math.min(1, amp + dt / 0.6) : Math.max(0, amp - dt / 0.8);
+  if (!hover && amp === 0) { settle(); draw(clock, 0); return; }   // still again: nothing runs until the mouse returns
+  clock += dt;
   if (!calm) { acc += dt * RATE; while (acc >= 1 && !calm) { step(); acc -= 1; } } else acc = 0;
-  draw(clock);
+  draw(clock, eased());
   raf = requestAnimationFrame(frame);
 }
 function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+const isMouse = e => e.pointerType !== 'touch';   // a finger has no hover: the cover stays still and a tap opens the book
+btn.addEventListener('pointerenter', e => { if (isMouse(e)) { hover = true; wake(); } });
 btn.addEventListener('pointermove', e => {
+  if (!isMouse(e)) return;
+  if (!hover) { hover = true; wake(); }           // (the mouse was already over the cover when the page loaded)
   const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
   if (last && fy > .1 && fy < .9) drop(fx, fy, Math.min(0.45, Math.hypot(e.clientX - last.x, e.clientY - last.y) * 0.018));
   last = { x: e.clientX, y: e.clientY };
 });
-btn.addEventListener('pointerleave', () => { last = null; });
+btn.addEventListener('pointerleave', () => { hover = false; last = null; });
 
 function start() {
-  img.after(cv); fit(); draw(clock); btn.classList.add('waving');     // the canvas goes under the 'Open portfolio' label
-  new ResizeObserver(() => { fit(); draw(clock); }).observe(img);
+  img.after(cv); fit(); draw(clock, 0); btn.classList.add('waving');  // the canvas goes under the 'Open portfolio' label
+  new ResizeObserver(() => { fit(); draw(clock, eased()); }).observe(img);
   new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) wake(); }, { rootMargin: '80px' }).observe(btn);
   document.addEventListener('visibilitychange', wake);
   new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
