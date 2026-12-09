@@ -743,7 +743,6 @@ mark.fill {
   list-style: none;
 }
 .site-foot li { font-size: 16px; }
-.site-foot .note { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; color: var(--label); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation-duration: .01ms !important; }
