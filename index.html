@@ -70,50 +70,34 @@
     <div class="project-body">
       <dl class="facts">
         <dt>The problem</dt>
-        <dd>Every new home in the UK needs an official energy calculation, the Standard Assessment Procedure (SAP). It is carried out only after the design decisions that decide its result have been made. Designers need fast, reliable estimates early on, while the design can still change.</dd>
+        <dd>Every new home in the UK needs an official energy calculation, the Standard Assessment Procedure (SAP). But it is done late, after the design decisions that shape its result have already been made. Designers need fast, reliable estimates early on, while the design can still change.</dd>
 
         <dt>What I built</dt>
         <dd>
-          <p>A surrogate model is a fast stand-in for a full calculation: it learns from past results so that it can estimate new ones instantly.</p>
-          <p>I compared four models of increasing complexity: three regression (curve-fitting) models, called first-order, pure-quadratic and log-linear, and a neural network (a model that learns patterns from examples) with one hidden layer. All four had identical data, test splits and scaling.</p>
-          <p>I also ran a sensitivity analysis, which shows which design inputs change the result most, and checked where each model can and can&rsquo;t be trusted. That meant mapping its applicability domain (the range of homes it has learned from) and testing extrapolation (how it behaves on homes outside that range).</p>
-          <p>The result is a prediction tool for the dwelling emission rate (DER), the carbon dioxide a home is expected to emit per square metre of floor each year. It checks every prediction before trusting it.</p>
-          <p>Data: 669 homes with SAP calculations, provided by XCO2 Energy Ltd, cleaned to 656 homes with 36 inputs each. A further 11 unrealistic homes were held out for testing.</p>
-          <p class="tech"><span class="lab">Tech</span> <span class="tag">MATLAB</span> <span class="tag">Excel</span> <mark class="fill">[FILL IN: your brief also lists Python. Keep it only if you used it here, with its libraries]</mark></p>
+          <p>Surrogate models: fast stand-ins for the full calculation, which learn from past results so that they can estimate new ones instantly. I trained them on past SAP calculations from an industry partner, XCO2 Energy Ltd. I compared models from simple regression (curve-fitting) to a neural network.</p>
+          <p>Based on the research, I developed a prediction tool in Excel for the dwelling emission rate (DER), the carbon dioxide a home is expected to emit per square metre of floor each year. It checks every prediction before showing it.</p>
+          <p>I am currently working on the tool and preparing the work for publication.</p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">MATLAB</span> <span class="tag">Excel</span></p>
         </dd>
 
         <dt>How it was tested</dt>
-        <dd>
-          <p>Each model was tested on homes it had not seen, using cross-validation: holding back part of the data in turn to test on. The test homes were chosen in three ways: at random, in file order and in blocks. A final test asked for predictions on the 11 unrealistic homes.</p>
-          <table class="mini">
-            <caption>Typical prediction error for DER (RMSE), in kg CO&#8322; per m&sup2; per year. Lower is better.</caption>
-            <thead><tr><th scope="col">Test homes</th><th scope="col">First-order regression</th><th scope="col">Neural network</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Chosen at random</th><td>1.55</td><td>1.64</td></tr>
-              <tr><th scope="row">In file order</th><td>2.53</td><td>2.66</td></tr>
-              <tr><th scope="row">11 unrealistic homes</th><td>48.35</td><td>48.98</td></tr>
-            </tbody>
-          </table>
-          <p>A global and a local sensitivity analysis (Sobol indices and Monte Carlo sampling) ranked the 36 inputs by their effect on each result.</p>
-        </dd>
+        <dd>Each model was tested on homes it had not seen, including homes unlike any it had learned from.</dd>
 
         <dt>Outcome</dt>
         <dd>
-          <p>A simple first-order model predicted real homes as accurately as the neural network. The network&rsquo;s extra capacity only paid off when unrealistic homes were added to its training data.</p>
-          <p>No model could be trusted far outside its training data. Checking each input&rsquo;s range on its own did not catch the risky homes; their distance from the training homes, across all inputs at once, did. So the tool runs three checks before showing a prediction: every input is within its training range, the home is close enough to a home the model learned from, and the predicted DER is within the range seen in training (&minus;1.56 to 25.91).</p>
-          <p>Heating and hot-water inputs mattered far more than window areas, for every result.</p>
+          <p>More complex models were not always better, and no model could be trusted far outside the homes it had learned from. So the tool checks each home against what the model knows before it gives a prediction.</p>
           <p>Awarded the Alistair Turner Prize <span class="nowrap">2025&ndash;26</span> at The Bartlett, UCL (<a href="https://www.ucl.ac.uk/bartlett/news/2026/sep/bartlett-autumn-show-2026-prizewinners" target="_blank" rel="noopener">official announcement</a>).</p>
         </dd>
       </dl>
       <div class="side">
         <figure class="shot">
           <img src="images/surrogate-methodology-framework.webp" width="1258" height="1293" loading="lazy" decoding="async"
-               alt="Flow diagram of the research: data on 656 realistic homes, four models of increasing complexity, experiments that vary the test and training data, sensitivity analysis, and a prediction tool for DER with validity checks.">
-          <figcaption>The research method. Data on 656 homes train four models, from simple to a neural network. The tests grow harder step by step, the inputs are ranked by their effect, and the result is a DER prediction tool with validity checks.</figcaption>
+               alt="Flow diagram of the research: data on realistic homes, models of increasing complexity, experiments that vary the test and training data, sensitivity analysis, and a prediction tool for DER with validity checks.">
+          <figcaption>The research method: models from simple regression to a neural network, tests that grow harder step by step, and a DER prediction tool with validity checks.</figcaption>
         </figure>
-        <figure class="shot media">
+        <figure class="shot media tall">
           <div class="vid">
-            <video src="video/surrogate-thesis-landscape.mp4" poster="video/surrogate-thesis-landscape.webp" width="1920" height="1080"
+            <video src="video/surrogate-thesis-upright.mp4" poster="video/surrogate-thesis-upright.webp" width="720" height="1280"
                    muted loop playsinline preload="none" controls
                    aria-label="One-minute video of the thesis in five parts: the data, the models, the experiments, the interpretation and the tool."></video>
           </div>
@@ -195,7 +179,7 @@
         </figure>
         <figure class="shot media tall">
           <div class="vid">
-            <video src="video/emergence-live-portrait.mp4" poster="video/emergence-live-portrait.webp" width="576" height="1024"
+            <video src="video/emergence-show-portrait.mp4" poster="video/emergence-show-portrait.webp" width="576" height="1024"
                    muted loop playsinline preload="none" controls
                    aria-label="Video filmed live at the Bartlett Autumn Show 2026: the three 3D-printed towers on a mirrored base, with the stages of the process projection-mapped onto them using TouchDesigner."></video>
           </div>
@@ -423,7 +407,7 @@
         </figure>
         <figure class="shot media">
           <div class="vid">
-            <video src="video/sun-apertures-controls.mp4" poster="video/sun-apertures-controls.webp" width="1920" height="1080"
+            <video src="video/sun-apertures-sliders.mp4" poster="video/sun-apertures-sliders.webp" width="1920" height="1080"
                    muted loop playsinline preload="none" controls
                    aria-label="Animation: the canopy changing as each control moves in turn on a slider: the ridge's height, width and position, the attractor's radius and position, the grid, the panel pattern, the pyramid depth, and the sun through a June day."></video>
           </div>
