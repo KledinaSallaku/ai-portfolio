@@ -84,7 +84,7 @@ function resize() {
   const c = cv.getBoundingClientRect(), s = slot.getBoundingClientRect();
   SW = Math.max(1, s.width); SH = Math.max(1, s.height);
   CX = s.left - c.left + SW / 2; CY = s.top - c.top + SH / 2;
-  R = Math.max(80, Math.min(340, Math.max(Math.min(W, H) * 0.34, Math.min(W * 0.44, H * 0.26))));   // a little smaller than the main site's; a phone: just round the four frames
+  R = Math.max(80, Math.min(370, Math.max(Math.min(W, H) * 0.37, Math.min(W * 0.44, H * 0.26))));   // a touch smaller than the main site's; a phone: just round the four frames
   B = R * 1.35; gn = Math.ceil(2 * B / K.neigh) + 1; head = new Int32Array(gn * gn * gn);
   const want = Math.max(520, Math.min(MAX, Math.round(4.19 * R * R * R / 52000)));
   for (let i = N; i < want; i++) seed(i);
