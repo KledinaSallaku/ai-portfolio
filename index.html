@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kledina Sallaku | AI &amp; Computational Projects</title>
-<meta name="description" content="Machine-learning, optimisation and AI-driven design prototypes by Kledina Sallaku, architect and computational designer.">
+<title>Kledina Sallaku | Computational Design &amp; Applied AI</title>
+<meta name="description" content="Machine learning, optimisation, AI-driven design tools and MCP links between architectural software and LLMs, by Kledina Sallaku, architect and computational designer.">
 <!-- Same setting as the main portfolio: search engines are asked not to list this page. Delete this line to let them. -->
 <meta name="robots" content="noindex">
 <meta name="author" content="Kledina Sallaku">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@300;400;500&amp;family=Saira+Semi+Condensed:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261209e">
 </head>
 <body>
 <!-- Every detail still to complete is marked "[FILL IN: ...]" (amber on the page). Search this file for FILL IN.
@@ -21,8 +21,8 @@
      themselves are in images/pages and open as a book (book.js) from the buttons with data-page="N". -->
 <a class="skip" href="#main">Skip to the projects</a>
 
-<!-- The opening screen: the flock in its cube from the main portfolio's cover (cube.js), with the title and the
-     introduction. Bounds switches the flock between the cube and a ball. -->
+<!-- The opening screen: the flock in its cube from the main portfolio's cover (cube.js), with the title written in
+     the middle of the flock and the introduction beside it. Bounds switches the flock between the cube and a ball. -->
 <header class="hero" id="top">
   <canvas class="flock" id="flock" aria-hidden="true"></canvas>
   <div class="hero-in wrap">
@@ -35,11 +35,14 @@
         <a class="pill" href="https://kledinasallaku.github.io/#contact" target="_blank" rel="noopener">Contact <span aria-hidden="true">&#8599;</span></a>
       </nav>
     </div>
-    <h1>AI &amp; Computational Projects</h1>
-    <div class="cube-slot" id="cubeSlot"></div>
+    <div class="cube-slot" id="cubeSlot">
+      <h1 class="flock-title"><span>Computational Design</span> <span>&amp; Applied AI</span></h1>
+    </div>
     <div class="hero-intro">
-      <p>I&rsquo;m an architect and computational designer. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, where I studied as a Chevening Scholar and my thesis won the Alistair Turner Prize.</p>
-      <p>I build AI-driven workflows and machine-learning models, and turn complex design problems into tools people can test and use. They range from surrogate models that give fast estimates of a home&rsquo;s energy use, to neural networks that design towers floor by floor and are evolved by genetic algorithms, to computer vision that turns a hand sketch into a 3D model.</p>
+      <p class="lead">I&rsquo;m an architect and computational designer.</p>
+      <p>After a five-year degree in architecture in Tirana and two years in practice on high-rise housing, mixed-use and urban planning projects, I studied in London as a Chevening Scholar. I hold an MSc in Architectural Computation with Distinction from The Bartlett, UCL, and my thesis won the Alistair Turner Prize.</p>
+      <p>I don&rsquo;t ask machines to imitate architects. I use them to search where intuition can&rsquo;t reach, and I turn that search into tools people can test and use: a tool that predicts a home&rsquo;s energy use and warns when a design lies outside its data, neural networks that design towers floor by floor and are evolved by genetic algorithms, and a tool that turns a hand sketch into a 3D model.</p>
+      <p>I also connect architectural software, such as Revit and 3ds Max, to large language models (LLMs), the AI behind chat assistants. Through the Model Context Protocol (MCP), an open standard for linking AI to other programs, an assistant can read and edit a model from a plain-English request.</p>
       <div class="acts">
         <a class="cap frost" id="toProjects" href="#main">See the projects</a>
         <button type="button" class="cap frost" data-page="cover">Open the selected pages</button>
@@ -108,11 +111,11 @@
                alt="Flow diagram of the research: data on 656 realistic homes, four models of increasing complexity, experiments that vary the test and training data, sensitivity analysis, and a prediction tool for DER with validity checks.">
           <figcaption>The research method. Data on 656 homes train four models, from simple to a neural network. The tests grow harder step by step, the inputs are ranked by their effect, and the result is a DER prediction tool with validity checks.</figcaption>
         </figure>
-        <figure class="shot media tall">
+        <figure class="shot media">
           <div class="vid">
-            <video src="video/surrogate-thesis.mp4" poster="video/surrogate-thesis.webp" width="720" height="1280"
+            <video src="video/surrogate-thesis-landscape.mp4" poster="video/surrogate-thesis-landscape.webp" width="1920" height="1080"
                    muted loop playsinline preload="none" controls
-                   aria-label="One-minute video of the thesis: the data, the models, the experiments, the interpretation and the tool."></video>
+                   aria-label="One-minute video of the thesis in five parts: the data, the models, the experiments, the interpretation and the tool."></video>
           </div>
           <figcaption>The thesis in one minute, in five parts: the data, the models, the experiments, the interpretation and the tool.</figcaption>
         </figure>
@@ -153,7 +156,7 @@
           <p>Each design is described by a genome, the list of numbers that defines it: 32,512 network weights plus the two coordinates of the core.</p>
           <p>A weighting tool then lets a developer, a resident or a planner pick the tower that suits them, and the chosen design is rebuilt from predefined modular units.</p>
           <p>My role: <mark class="fill">[FILL IN]</mark></p>
-          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python (NumPy, Numba, Tinygrad, pymoo)</span> <span class="tag">Rhino 8 / Grasshopper / GhPython</span> <span class="tag">Solar Toolbox</span></p>
+          <p class="tech"><span class="lab">Tech</span> <span class="tag">Python (NumPy, Numba, Tinygrad, pymoo)</span> <span class="tag">Rhino 8 / Grasshopper / GhPython</span> <span class="tag">Solar Toolbox</span> <span class="tag">TouchDesigner (projection mapping)</span></p>
         </dd>
 
         <dt>How it was tested</dt>
@@ -172,7 +175,7 @@
         <dt>Outcome</dt>
         <dd>
           <p>The main lesson: with five objectives nearly every tower is a trade-off, so the pressure to improve fades. Designing the objectives matters as much as the algorithm.</p>
-          <p>Exhibited at the Bartlett Autumn Show 2026 as three 3D-printed towers, with three phases of the process projection-mapped onto them: the solar envelope, stigmergy and post-processing (refining the result into a finished model).</p>
+          <p>Exhibited at the Bartlett Autumn Show 2026 as three 3D-printed towers. Three phases of the process were projection-mapped onto them with TouchDesigner, so that the images fit each tower&rsquo;s shape: the solar envelope, stigmergy and post-processing (refining the result into a finished model).</p>
           <p><a href="https://autumn2026.bartlettarchucl.com/architectural-computation-2026/suchan-kledina-weihang" target="_blank" rel="noopener">See the project on the Bartlett Autumn Show website</a></p>
         </dd>
       </dl>
@@ -182,13 +185,21 @@
                alt="Workflow diagram: a solar envelope, then stigmergy, neural network, decoder, A* algorithm and genetic algorithm in a repeating loop with new genomes fed back, then result selection and post-processing. Above each step, the tower at that stage.">
           <figcaption>The workflow. A solar envelope sets the volume the tower may fill. Stigmergy, the neural network, the decoder, A* and the genetic algorithm then run in a loop, feeding each new genome back in. Finally one result is selected and refined.</figcaption>
         </figure>
+        <figure class="shot media">
+          <div class="vid">
+            <video src="video/emergence-film.mp4" poster="video/emergence-film.webp" width="1920" height="1080"
+                   muted loop playsinline preload="none" controls
+                   aria-label="The exhibition film: the workflow, the solar envelope, stigmergy, the neural network, the A* corridors, the NSGA-II optimisation and its trade-offs, the weighting tool, and the final tower built from modules."></video>
+          </div>
+          <figcaption>The exhibition film: the whole process, from the solar envelope and stigmergy to the neural network, the A* corridors and the NSGA-II trade-offs, then the weighting tool&rsquo;s choice and the finished tower built from modules.</figcaption>
+        </figure>
         <figure class="shot media tall">
           <div class="vid">
-            <video src="video/emergence-towers.mp4" poster="video/emergence-towers.webp" width="576" height="1024"
+            <video src="video/emergence-live-portrait.mp4" poster="video/emergence-live-portrait.webp" width="576" height="1024"
                    muted loop playsinline preload="none" controls
-                   aria-label="Video of the three 3D-printed towers on a mirrored base, with the stages of the process projected onto them."></video>
+                   aria-label="Video filmed live at the Bartlett Autumn Show 2026: the three 3D-printed towers on a mirrored base, with the stages of the process projection-mapped onto them using TouchDesigner."></video>
           </div>
-          <figcaption>The three 3D-printed towers, with the stages of the process projected onto them.</figcaption>
+          <figcaption>Filmed live at the Bartlett Autumn Show 2026: the three 3D-printed towers, with the stages of the process projection-mapped onto them using TouchDesigner.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="20">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -355,6 +366,14 @@
                alt="Workflow diagram: neural network, building, constraint, fitness evaluation, genetic algorithm and output, with a loop back to the network. Above each step, a small voxel tower at that stage.">
           <figcaption>The workflow. The neural network grows a population of towers, 10&nbsp;&times;&nbsp;10&nbsp;&times;&nbsp;20 voxels each, and floating voxels are removed. Each tower is scored on its share of filled voxels, its solar radiation and its daylight. The genetic algorithm then breeds new network weights and the loop repeats. The output is the best tower and its fitness history.</figcaption>
         </figure>
+        <figure class="shot media">
+          <div class="vid">
+            <video src="video/voxel-towers.mp4" poster="video/voxel-towers.webp" width="1920" height="900"
+                   muted loop playsinline preload="none" controls
+                   aria-label="Video: four columns of grey voxel towers, labelled populations 1, 7, 22 and 30, each stepping through its towers."></video>
+          </div>
+          <figcaption>Towers from four populations of the run (1, 7, 22 and 30), side by side, five towers a second.</figcaption>
+        </figure>
         <button type="button" class="book-link" data-page="14">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
           <span><span class="lab">See it in my portfolio</span>Neuroevolutionary Voxel Towers, pages 14&ndash;19</span>
@@ -401,6 +420,14 @@
           <img src="images/sun-apertures-canopy.webp" width="1600" height="1070" loading="lazy" decoding="async"
                alt="A white, wave-shaped canopy covered in small pyramids, each with a triangular opening.">
           <figcaption>The canopy: a ridge of triangular panels, each raised like a small pyramid around an opening that closes as the sun strikes it more directly.</figcaption>
+        </figure>
+        <figure class="shot media">
+          <div class="vid">
+            <video src="video/sun-apertures-controls.mp4" poster="video/sun-apertures-controls.webp" width="1920" height="1080"
+                   muted loop playsinline preload="none" controls
+                   aria-label="Animation: the canopy changing as each control moves in turn on a slider: the ridge's height, width and position, the attractor's radius and position, the grid, the panel pattern, the pyramid depth, and the sun through a June day."></video>
+          </div>
+          <figcaption>The roof as its controls move, one at a time, with the rest at the project&rsquo;s values: the eight controls from the study, then the sun through a June day in London. Rebuilt from the components&rsquo; method and rendered in Blender.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="36">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -449,6 +476,14 @@
           <img src="images/reclamation-grown-structure.webp" width="1600" height="1127" loading="lazy" decoding="async"
                alt="A grey model of the Isle of Dogs ringed by a dense, cell-like structure, with tall columns rising to platforms.">
           <figcaption>The structure grown by the cellular automaton around the Isle of Dogs: dense at its base, open at its top.</figcaption>
+        </figure>
+        <figure class="shot media">
+          <div class="vid">
+            <video src="video/reclamation-ca.mp4" poster="video/reclamation-ca.webp" width="1920" height="1080"
+                   muted loop playsinline preload="none" controls
+                   aria-label="Animation: from the river's outline, the cellular automaton grows one layer at a time beside a plan of the newest layer and the rule in force. Dense growth at the base, columns in the middle and platforms at the top."></video>
+          </div>
+          <figcaption>The cellular automaton growing, rebuilt from the layers the Unity model saved, with each live cell shown as a cube. Every layer is the next generation of the 100&nbsp;&times;&nbsp;100 grid below it, and the three rules take over at layers 1, 16 and 41.</figcaption>
         </figure>
         <button type="button" class="book-link" data-page="42">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
@@ -500,6 +535,10 @@
                alt="Diagram of the research method in three phases. Phase A, data collection: study sites, context model, building patterns and statistics. Phase B, parametric urban model: site analysis, model generation and six scenarios. Phase C, evaluation: selecting the best-performing scenario.">
           <figcaption>The research method in three phases. Three existing sites are mapped and measured. A parametric model turns those numbers into six public-space scenarios. Each scenario is then scored on open space, density and visibility, and the best one is chosen.</figcaption>
         </figure>
+        <figure class="shot media"><div class="vid" data-silent><video src="video/astir-streets.mp4" poster="video/astir-streets.webp" width="1200" height="900" muted loop playsinline preload="none" controls aria-label="Animation: the street and parcel network generated in ten steps, from the site boundary to the building line."></video></div>
+          <figcaption>The model at work: streets and parcels generated in ten steps with the DeCodingSpaces toolkit. The widths are the averages measured in Astir.</figcaption></figure>
+        <figure class="shot media"><div class="vid" data-silent><video src="video/astir-scenarios.mp4" poster="video/astir-scenarios.webp" width="1200" height="900" muted loop playsinline preload="none" controls aria-label="Animation: the six public-space scenarios in turn, each 3D view beside its visibility map, with its open space and its average and widest view."></video></div>
+          <figcaption>The six scenarios, each beside its visibility map: how much can be seen from every point of the open space, from blue (little) to red (most). Above each pair, its open space and its average and widest view.</figcaption></figure>
         <button type="button" class="book-link" data-page="46">
           <svg class="book-ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M13 3.6C10.4 2 6.9 1.4 2.5 1.9v13c4.4-.5 7.9.1 10.5 1.7 2.6-1.6 6.1-2.2 10.5-1.7v-13c-4.4-.5-7.9.1-10.5 1.7zm0 0v13"/></svg>
           <span><span class="lab">See it in my portfolio</span>Urban Morphology Generation, pages 46&ndash;53</span>
@@ -605,8 +644,9 @@
 </div>
 
 <script src="book.js" defer></script>
+<script src="cover.js?v=20261209" defer></script>
 <script src="cube.js" defer></script>
-<script src="media.js" defer></script>
+<script src="media.js?v=20261209" defer></script>
 <!-- Visit counter (GoatCounter): no cookies; the dashboard is at https://kledinasallaku.goatcounter.com -->
 <script data-goatcounter="https://kledinasallaku.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

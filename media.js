@@ -2,7 +2,7 @@
    Videos: each plays silently and on a loop while it is on screen, and stops when scrolled away or while the book is
    open. Buttons on the video: pause/play, sound on/off (only one video has sound at a time) and full screen. People
    who ask for reduced motion get no autoplay: the video waits for Play. Without this script the browser's own
-   controls are shown instead.
+   controls are shown instead. Silent loops (a .vid with data-silent) get no sound button.
    Pictures: clicking a project picture shows it larger, with its caption.
    Side columns: a column taller than the window sticks by its bottom edge instead of its top, so none of it is hidden. */
 (function () {
@@ -37,12 +37,12 @@ function setup(box) {
   const ui = document.createElement('div');
   ui.className = 'vid-ui';
   const playBtn = button('vid-play', ICON.play, 'Play');
-  const soundBtn = button('vid-sound', ICON.mute + '<span>Sound on</span>', 'Sound on');
+  const soundBtn = box.hasAttribute('data-silent') ? null : button('vid-sound', ICON.mute + '<span>Sound on</span>', 'Sound on');
   const fullBtn = button('vid-full', ICON.full, 'Full screen');
   const bar = document.createElement('div');
   bar.className = 'vid-bar';
   bar.innerHTML = '<i></i>';
-  ui.append(playBtn, soundBtn, fullBtn);
+  ui.append(...[playBtn, soundBtn, fullBtn].filter(Boolean));
   box.append(ui, bar);
   p.playBtn = playBtn; p.soundBtn = soundBtn; p.bar = bar.firstChild;
 
@@ -51,6 +51,7 @@ function setup(box) {
     playBtn.innerHTML = playing ? ICON.pause : ICON.play;
     playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     box.classList.toggle('is-playing', playing);
+    if (!soundBtn) return;
     const on = !v.muted;
     soundBtn.innerHTML = (on ? ICON.sound : ICON.mute) + '<span>' + (on ? 'Sound off' : 'Sound on') + '</span>';
     soundBtn.setAttribute('aria-label', on ? 'Sound off' : 'Sound on');
@@ -67,7 +68,7 @@ function setup(box) {
     else { p.userPaused = true; v.pause(); }
   });
   v.addEventListener('click', () => playBtn.click());
-  soundBtn.addEventListener('click', () => {
+  if (soundBtn) soundBtn.addEventListener('click', () => {
     if (v.muted) {
       players.forEach(o => { if (o !== p && !o.v.muted) o.v.muted = true; });   // one video with sound at a time
       v.muted = false;
