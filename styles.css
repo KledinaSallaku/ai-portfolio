@@ -557,6 +557,10 @@ mark.fill {
 .rest { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
 .rest.is-r { left: 50%; width: 50%; }
 .rest.is-l { width: 50%; }
+/* the moving front and back covers inside the book (cover.js): over the page while the waves move, gone when still */
+.rest-waves { position: absolute; top: 0; left: 0; width: 50%; height: 100%; display: block; pointer-events: none; }
+.rest-waves.is-r { left: 50%; }
+.rest-waves[hidden] { display: none; }
 .curl { position: absolute; z-index: 2; display: block; pointer-events: none; transition: opacity .18s ease; }   /* the turning page; larger than the sheet, as the page lifts off it */
 .flip { position: absolute; inset: 0; perspective: 2800px; perspective-origin: 50% 50%; pointer-events: none; }
 .h { position: absolute; top: 0; height: 100%; overflow: hidden; }

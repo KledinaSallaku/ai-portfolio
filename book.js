@@ -101,6 +101,7 @@ function paintRest(im, i, fine) {
   }
   g.drawImage(src, 0, 0, w, h, 0, 0, rest.width, rest.height);
   if (fine) sharpen(rest, 0.2);
+  rest.dispatchEvent(new Event('painted'));             // the moving covers (cover.js) take their pixels from here
 }
 /* a closed book sits in the middle of the stage: the sheet slides by a quarter so the one page is centred, and the
    paper under it narrows to that page */
