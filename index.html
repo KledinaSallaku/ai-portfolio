@@ -295,7 +295,7 @@
     <header class="project-head">
       <p class="num" aria-hidden="true">04</p>
       <div>
-        <h2 id="p4-title">Sketch-to-3D massing tool</h2>
+        <h2 id="p4-title">Ink to Build: sketch-to-3D massing tool</h2>
         <p class="lab meta">Hawkins\Brown AEC hackathon &middot; Team project</p>
         <p class="summary">A tool that turns a coloured hand sketch into a 3D block model in Rhino, with each building&rsquo;s height set by its use and by a point you can move.</p>
       </div>
@@ -303,7 +303,7 @@
     <div class="project-body">
       <dl class="facts">
         <dt>The problem</dt>
-        <dd><mark class="fill">[FILL IN: who it&rsquo;s for and why it matters]</mark></dd>
+        <dd>Urban designers and architects typically explore early ideas through hand sketches, yet translating these drawings into 3D models still means redrawing them manually in modelling software, a slow step that interrupts the creative process. This project set out to translate initial sketches directly into 3D massing models, enabling design ideas to be tested spatially from the very first stage of design.</dd>
 
         <dt>What I built</dt>
         <dd>
@@ -312,7 +312,7 @@
           <p>One Python script inside Grasshopper does the rest. It reads an image of the sketch with OpenCV, an image-processing library, and sorts the pen lines by colour. It closes small gaps in the hand-drawn lines, fills in each outline and traces its edge as one closed curve. Each curve is then scaled to metres and extruded into a closed solid, with floors 3&nbsp;m high for residential, 4.5&nbsp;m for commercial and 5&nbsp;m for mixed use.</p>
           <p>A point in the model sets the number of floors. Buildings nearest to it get the fewest, and those furthest away the most, between a minimum and a maximum that you choose.</p>
           <p>The same file holds a version for plain line drawings. There the lines act as walls, and each space they enclose becomes a building. Spaces open to the edge of the page, such as roads, are left out.</p>
-          <p>My role: <mark class="fill">[FILL IN]</mark></p>
+          <p>My role: I conceived the colour-coding system for the sketches, coded the concept in Python and worked on the point attractor that sets each building&rsquo;s height.</p>
           <p class="tech"><span class="lab">Tech</span> <span class="tag">Python</span> <span class="tag">OpenCV</span> <span class="tag">NumPy</span> <span class="tag">Rhino 8 / Grasshopper</span></p>
         </dd>
 
